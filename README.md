@@ -20,6 +20,14 @@
 
 </div>
 
+## 📸 Screenshots
+
+| | |
+| :---: | :---: |
+| <img src="docs/screenshots/desktop-home.png" width="460" alt="Moodboost Home dashboard" /> | <img src="docs/screenshots/desktop-journal.png" width="460" alt="Mood Journal" /> |
+| <img src="docs/screenshots/desktop-analytics.png" width="460" alt="Analytics" /> | <img src="docs/screenshots/desktop-tasks.png" width="460" alt="To-Do and Focus Timer" /> |
+| <img src="docs/screenshots/desktop-games.png" width="460" alt="Mindfulness and Games" /> | |
+
 ---
 
 ## <img src="resources/icons/readme/star.svg" width="26" height="26" align="absmiddle" alt="" /> Standout Features
@@ -59,11 +67,11 @@
 
 | | Feature | What It Does for You |
 | :---: | :--- | :--- |
-| <img src="resources/icons/readme/mood.svg" width="32" height="32" alt="Mood" /> | **Mood Journal & Visual Insights** | Check in with 12 everyday emotions, add private notes, build daily streaks, unlock milestone badges, and see your week at a glance with clear, friendly charts. |
-| <img src="resources/icons/readme/library.svg" width="32" height="32" alt="Library" /> | **Mood-Matched Books, Music & Talks** | Automatically suggests free books, quotes, calming songs, motivational speeches, and relaxing videos from the Internet Archive matched to how you feel, complete with cover thumbnails and built-in reading or playback. |
-| <img src="resources/icons/readme/breathing.svg" width="32" height="32" alt="Breathing" /> | **Breathing & Gratitude Tools** | Slow down with guided **Box Breathing** and **4-7-8 Breathing**, or write in a private **Gratitude Journal** with 60 thoughtful prompts. |
-| <img src="resources/icons/readme/games.svg" width="32" height="32" alt="Games" /> | **6 Relaxing Offline Games** | Take a mindful break with **Snake**, **Tic Tac Toe**, **Memory Match**, **2048**, **Minesweeper**, and **Tetris**, with optional mood-friendly pacing and gentle sound effects. |
-| <img src="resources/icons/readme/tasks.svg" width="32" height="32" alt="Tasks" /> | **Calm To-Do List & Focus Timer** | Keep track of daily tasks across *Today*, *Upcoming*, and *Completed*, paired with a built-in Pomodoro focus timer. |
+| <img src="resources/icons/readme/mood.svg" width="44" height="44" alt="Mood" /> | **Mood Journal & Visual Insights** | Check in with 12 everyday emotions, add private notes, build daily streaks, unlock milestone badges, and see your week at a glance with clear, friendly charts. |
+| <img src="resources/icons/readme/library.svg" width="44" height="44" alt="Library" /> | **Mood-Matched Books, Music & Talks** | Automatically suggests free books, quotes, calming songs, motivational speeches, and relaxing videos from the Internet Archive matched to how you feel, complete with cover thumbnails and built-in reading or playback. |
+| <img src="resources/icons/readme/breathing.svg" width="44" height="44" alt="Breathing" /> | **Breathing & Gratitude Tools** | Slow down with guided **Box Breathing** and **4-7-8 Breathing**, or write in a private **Gratitude Journal** with 60 thoughtful prompts. |
+| <img src="resources/icons/readme/games.svg" width="44" height="44" alt="Games" /> | **6 Relaxing Offline Games** | Take a mindful break with **Snake**, **Tic Tac Toe**, **Memory Match**, **2048**, **Minesweeper**, and **Tetris**, with optional mood-friendly pacing and gentle sound effects. |
+| <img src="resources/icons/readme/tasks.svg" width="44" height="44" alt="Tasks" /> | **Calm To-Do List & Focus Timer** | Keep track of daily tasks across *Today*, *Upcoming*, and *Completed*, paired with a built-in Pomodoro focus timer. |
 
 ---
 
@@ -71,10 +79,10 @@
 
 | | |
 | :---: | :--- |
-| <img src="resources/icons/readme/palette.svg" width="24" height="24" alt="" /> | **Fits Right In:** Clean, clutter-free desktop design with **Automatic**, **Light**, and **Dark** themes that match your computer. |
-| <img src="resources/icons/readme/globe.svg" width="24" height="24" alt="" /> | **Speaks Your Language:** Available in **English**, **Español**, and **বাংলা (Bengali)** with adjustable text size from 85% to 150%. |
-| <img src="resources/icons/readme/care.svg" width="24" height="24" alt="" /> | **Gentle Care Built In:** Includes 300 uplifting daily affirmations, optional quiet daily check-in reminders, and quick access to crisis and support helplines across 12 countries. |
-| <img src="resources/icons/readme/offline.svg" width="24" height="24" alt="" /> | **Works Great Offline Too:** Your journal, mood charts, tasks, breathing exercises, gratitude prompts, AI Companion, and all 6 games work completely without internet. Whenever you are online, Moodboost loads fresh mood-matched books, songs, speeches, and videos from the Internet Archive. |
+| <img src="resources/icons/readme/palette.svg" width="40" height="40" alt="" /> | **Fits Right In:** Clean, clutter-free desktop design with **Automatic**, **Light**, and **Dark** themes that match your computer. |
+| <img src="resources/icons/readme/globe.svg" width="40" height="40" alt="" /> | **Speaks Your Language:** Available in **English**, **Español**, and **বাংলা (Bengali)** with adjustable text size from 85% to 150%. |
+| <img src="resources/icons/readme/care.svg" width="40" height="40" alt="" /> | **Gentle Care Built In:** Includes 300 uplifting daily affirmations, optional quiet daily check-in reminders, and quick access to crisis and support helplines across 12 countries. |
+| <img src="resources/icons/readme/offline.svg" width="40" height="40" alt="" /> | **Works Great Offline Too:** Your journal, mood charts, tasks, breathing exercises, gratitude prompts, AI Companion, and all 6 games work completely without internet. Whenever you are online, Moodboost loads fresh mood-matched books, songs, speeches, and videos from the Internet Archive. |
 
 ---
 
@@ -95,8 +103,8 @@ Grab the latest ready-to-use release for your computer from the [**Releases**](h
 
 | | Platform | File | How to Start |
 | :---: | :--- | :--- | :--- |
-| <img src="resources/icons/readme/windows.svg" width="28" height="28" alt="Windows" /> | **Windows** | `MoodBoost-<version>-Windows-x64-Setup.exe` | Double-click the installer and follow the quick setup. No administrator password is needed, and everything is bundled and ready to go. |
-| <img src="resources/icons/readme/linux.svg" width="28" height="28" alt="Linux" /> | **Linux** | `MoodBoost-<version>-anylinux-x86_64.AppImage` | Make the file executable and double-click (or run it in your terminal). Works out of the box across major Linux distributions with native Wayland and X11 support. |
+| <img src="resources/icons/readme/windows.svg" width="44" height="44" alt="Windows" /> | **Windows** | `MoodBoost-<version>-Windows-x64-Setup.exe` | Double-click the installer and follow the quick setup. No administrator password is needed, and everything is bundled and ready to go. |
+| <img src="resources/icons/readme/linux.svg" width="44" height="44" alt="Linux" /> | **Linux** | `MoodBoost-<version>-anylinux-x86_64.AppImage` | Make the file executable and double-click (or run it in your terminal). Works out of the box across major Linux distributions with native Wayland and X11 support. |
 
 ```bash
 # Quick start on Linux
