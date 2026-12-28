@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS Core Network Concurrent)
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core Network Concurrent)
 
 add_library(mb_tor STATIC
     services/TorDaemonManager.h

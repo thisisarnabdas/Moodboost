@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # On-device AI companion module (multi-file model folder, opaque storage, QML API).
 
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS
     Core
     Gui
     Qml

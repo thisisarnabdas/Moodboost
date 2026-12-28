@@ -7,19 +7,22 @@ ARCH=$(uname -m)
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
 pacman -Syu --noconfirm --needed \
-	base-devel clang lld cmake ninja pkgconf git curl wget file patchelf python tar gzip \
+	base-devel clang lld ccache cmake ninja pkgconf git curl wget file patchelf python tar gzip \
 	strace xorg-server-xvfb zsync desktop-file-utils \
 	qt6-base qt6-declarative qt6-svg qt6-wayland qt6-multimedia qt6-multimedia-ffmpeg qt6-tools \
 	qt6ct kvantum lxqt-qtplugin \
 	openssl tor
 
-echo "Checking pinned Qt version..."
+echo "Checking Qt version..."
 echo "---------------------------------------------------------------"
 QT_VERSION=$(qmake6 -query QT_VERSION)
-if [ "$QT_VERSION" != "6.12.0" ]; then
-	echo "Qt 6.12.0 is required exactly; found $QT_VERSION" >&2
-	exit 1
-fi
+case "$QT_VERSION" in
+	6.12.*) ;;
+	*)
+		echo "Qt 6.12.x is required; found $QT_VERSION" >&2
+		exit 1
+		;;
+esac
 
 echo "Building Moodboost with Clang and lld..."
 echo "---------------------------------------------------------------"
@@ -30,6 +33,7 @@ CC=clang CXX=clang++ cmake -S . -B build -G Ninja \
 	-DCMAKE_CXX_COMPILER=clang++ \
 	-DCMAKE_C_FLAGS=-fuse-ld=lld \
 	-DCMAKE_CXX_FLAGS=-fuse-ld=lld \
+	-DMOODBOOST_ENABLE_CCACHE=ON \
 	-DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build --parallel "$(nproc)"
 QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -V

@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Qt Quick application module (URI Moodboost) and the single shipped executable.
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS
     Core
     Gui
     Svg

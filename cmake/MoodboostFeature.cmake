@@ -51,8 +51,8 @@ function(mb_add_feature_module target)
 
     if(MBF_QT_COMPONENTS)
         # Each module requests exactly the Qt components it uses; the version
-        # pin matches the root CMakeLists.txt (Qt 6.12.0 exactly).
-        find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS ${MBF_QT_COMPONENTS})
+        # pin matches the root CMakeLists.txt (Qt 6.12.x).
+        find_package(Qt6 6.12.0 REQUIRED COMPONENTS ${MBF_QT_COMPONENTS})
     endif()
 
     add_library(${target} STATIC ${MBF_SOURCES})

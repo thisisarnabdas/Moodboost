@@ -9,7 +9,7 @@ if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
     enable_testing()
 endif()
 
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS Core Test Qml Quick)
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core Test Qml Quick)
 
 option(CHATGUARD_ENABLE_STAGE2 "Build optional INT8 ONNX Stage 2 classifier" OFF)
 # Standalone builds default to building the test; in-tree builds follow the root.

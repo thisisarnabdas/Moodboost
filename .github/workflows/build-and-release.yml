@@ -5,15 +5,35 @@ on:
     branches: [ main ]
     tags: [ 'v*' ]
     paths-ignore:
+      - 'README.md'
       - 'LICENSE'
+      - 'COPYRIGHT'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'docs/**'
+      - 'resources/icons/readme/**'
+      - '.gitignore'
+      - '.gitattributes'
   pull_request:
     branches: [ main ]
     paths-ignore:
+      - 'README.md'
       - 'LICENSE'
+      - 'COPYRIGHT'
+      - 'THIRD_PARTY_NOTICES.md'
+      - 'docs/**'
+      - 'resources/icons/readme/**'
+      - '.gitignore'
+      - '.gitattributes'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# A new push to main replaces any build still running on the same branch.
+# Tag builds (releases) are never cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
 
 env:
   APP_VERSION: "2.0.1"
@@ -22,13 +42,34 @@ jobs:
   build-windows:
     name: Windows x64 Setup (.exe)
     runs-on: windows-latest
+    timeout-minutes: 45
     defaults:
       run:
         shell: pwsh
+    env:
+      CCACHE_DIR: ${{ github.workspace }}\.ccache
+      CCACHE_MAXSIZE: 700M
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+      CCACHE_NOHASHDIR: "true"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Restore Qt package cache
+        uses: actions/cache@v6
+        with:
+          path: .ci-cache/qt
+          key: qt-6.12.0-clang64-v1
+
+      - name: Restore ccache
+        uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-windows-${{ github.sha }}
+          restore-keys: |
+            ccache-windows-
 
       - name: Setup MSYS2 CLANG64 toolchain & dependencies
         id: msys2
@@ -36,9 +77,11 @@ jobs:
         with:
           msystem: CLANG64
           update: true
+          cache: true
           install: >-
             mingw-w64-clang-x86_64-clang
             mingw-w64-clang-x86_64-lld
+            mingw-w64-clang-x86_64-ccache
             mingw-w64-clang-x86_64-cmake
             mingw-w64-clang-x86_64-ninja
             mingw-w64-clang-x86_64-pkgconf
@@ -47,21 +90,24 @@ jobs:
             mingw-w64-clang-x86_64-python
             curl
 
-      - name: Install pinned Qt 6.12.0 LTS packages (CLANG64)
+      - name: Install pinned Qt 6.12.0 packages (CLANG64)
         run: |
           $msys = "${{ steps.msys2.outputs.msys2-location }}"
           $env:PATH = "$msys\clang64\bin;$msys\usr\bin;$env:PATH"
-          $env:MSYS2_LOCATION = $msys
+          $cache = Join-Path (Get-Location) ".ci-cache\qt"
+          New-Item -ItemType Directory -Force -Path $cache | Out-Null
+          $env:MOODBOOST_QT_CACHE = ($cache -replace '\\', '/')
           bash -lc '
             set -euo pipefail
-            cd /tmp
-            rm -rf moodboost-qt-pinned && mkdir moodboost-qt-pinned && cd moodboost-qt-pinned
+            cd "$MOODBOOST_QT_CACHE"
             base="https://repo.msys2.org/mingw/clang64"
             for pkg in qt6-base qt6-declarative qt6-svg qt6-multimedia qt6-multimedia-ffmpeg qt6-tools qt6-translations qt6-shadertools qt6-websockets; do
-              curl -fsSLO "$base/mingw-w64-clang-x86_64-${pkg}-6.12.0-1-any.pkg.tar.zst"
+              file="mingw-w64-clang-x86_64-${pkg}-6.12.0-1-any.pkg.tar.zst"
+              [ -f "$file" ] || curl -fsSLO "$base/$file"
             done
-            curl -fsSLO "$base/mingw-w64-clang-x86_64-icu-78.3-4-any.pkg.tar.zst"
-            pacman -U --noconfirm *.pkg.tar.zst
+            icu="mingw-w64-clang-x86_64-icu-78.3-4-any.pkg.tar.zst"
+            [ -f "$icu" ] || curl -fsSLO "$base/$icu"
+            pacman -U --noconfirm --needed *.pkg.tar.zst
             test "$(qmake6 -query QT_VERSION)" = "6.12.0"
           '
 
@@ -70,10 +116,11 @@ jobs:
           $msys = "${{ steps.msys2.outputs.msys2-location }}"
           $env:PATH = "$msys\clang64\bin;$msys\usr\bin;$env:PATH"
           $qtVer = (& qmake6 -query QT_VERSION).Trim()
-          if ($qtVer -ne "6.12.0") { throw "Qt 6.12.0 is required exactly; found $qtVer" }
+          if ($qtVer -ne "6.12.0") { throw "Qt 6.12.0 is required for the Windows build; found $qtVer" }
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
             -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ `
-            -DCMAKE_C_FLAGS="-fuse-ld=lld" -DCMAKE_CXX_FLAGS="-fuse-ld=lld"
+            -DCMAKE_C_FLAGS="-fuse-ld=lld" -DCMAKE_CXX_FLAGS="-fuse-ld=lld" `
+            -DMOODBOOST_ENABLE_CCACHE=ON
           cmake --build build --parallel
 
       - name: Architecture & Boundary Checks
@@ -87,12 +134,10 @@ jobs:
           $msys = "${{ steps.msys2.outputs.msys2-location }}"
           $env:PATH = "$msys\clang64\bin;$msys\usr\bin;$env:PATH"
           $env:QT_QPA_PLATFORM = "offscreen"
-          ctest --test-dir build --output-on-failure -V
+          ctest --test-dir build --output-on-failure --parallel 4
 
-      # MNN is static-linked into companion_qml_module.dll, so there are no
-      # AI runtime DLLs to stage. The MNN Windows (MSYS2 CLANG64) build is
-      # untested until its first CI run.
       - name: Stage Windows Runtime & Latest Official Tor
+        if: github.event_name != 'pull_request'
         run: |
           $msys = "${{ steps.msys2.outputs.msys2-location }}"
           $clangBin = "$msys\clang64\bin"
@@ -108,9 +153,6 @@ jobs:
           if (Test-Path build\moodboost_qml_moduleplugin.dll) {
             Copy-Item -Force build\moodboost_qml_moduleplugin.dll "$stage\moodboost_qml_moduleplugin.dll"
           }
-          # moodboost.exe also imports companion_qml_module.dll; stage it (and
-          # its plugin stub if produced) instead of relying on windeployqt or
-          # the DLL-closure pass to discover a first-party build artifact.
           Copy-Item -Force build\companion_qml_module.dll "$stage\companion_qml_module.dll"
           if (Test-Path build\companion_qml_moduleplugin.dll) {
             Copy-Item -Force build\companion_qml_moduleplugin.dll "$stage\companion_qml_moduleplugin.dll"
@@ -119,13 +161,7 @@ jobs:
 
           windeployqt6 --release --qmldir qml --no-translations --no-opengl-sw --dir "$stage" "$stage\moodboost.exe"
 
-          # Explicit Qt plugin allowlist instead of copying every DLL in each
-          # plugin directory: qwindows is the only platform plugin shipped
-          # (no qoffscreen/qminimal/qdirect2d), TLS is the OpenSSL backend
-          # (no cert-only backend), image formats cover SVG icons plus
-          # JPEG/GIF/WebP/ICO thumbnails, and both media backends stay so
-          # codec fallback behavior is unchanged. Missing entries are
-          # skipped, matching the previous best-effort copy.
+          # Explicit Qt plugin allowlist instead of copying every plugin DLL.
           $pluginAllowlist = @{
             "tls"                = @("qopensslbackend.dll")
             "multimedia"         = @("ffmpegmediaplugin.dll", "windowsmediaplugin.dll")
@@ -150,7 +186,7 @@ jobs:
             }
           }
 
-          # Download & SHA-256 verify the latest official Windows Tor Expert Bundle
+          # Download and verify the latest official Windows Tor Expert Bundle.
           $meta = Invoke-RestMethod -Uri "https://aus1.torproject.org/torbrowser/update_3/release/downloads.json"
           $torVer = $meta.version
           $torArchive = "tor-expert-bundle-windows-x86_64-$torVer.tar.gz"
@@ -175,7 +211,8 @@ jobs:
           Set-Content -Path (Join-Path $torStage "installed_version.txt") -Value $torVer -NoNewline
           Remove-Item -Force $tmpTar
 
-          # Recursive CLANG64 DLL closure check (guarantees zero missing non-Windows DLLs)
+          # Recursive CLANG64 DLL closure check. Anything not provided by
+          # Windows itself is copied from the CLANG64 toolchain or fails.
           $env:MOODBOOST_CLANG_BIN = $clangBin
           python3 -c "
           import os, re, shutil, subprocess, sys
@@ -216,9 +253,6 @@ jobs:
           print('All Windows runtime DLLs verified cleanly.')
           "
 
-          # Strip first-party binaries only (Qt/MSYS2/Tor payloads are left
-          # as their packagers shipped them). Import tables are kept, so the
-          # closure check above stays valid for the stripped files.
           $llvmStrip = Join-Path $clangBin "llvm-strip.exe"
           if (Test-Path $llvmStrip) {
             foreach ($bin in @("moodboost.exe", "moodboost_qml_module.dll", "moodboost_qml_moduleplugin.dll", "companion_qml_module.dll", "companion_qml_moduleplugin.dll")) {
@@ -233,6 +267,7 @@ jobs:
           }
 
       - name: Build NSIS Windows Setup Installer
+        if: github.event_name != 'pull_request'
         run: |
           $msys = "${{ steps.msys2.outputs.msys2-location }}"
           $env:PATH = "$msys\clang64\bin;$msys\usr\bin;$env:PATH"
@@ -242,21 +277,38 @@ jobs:
           "$hash  Moodboost-$env:APP_VERSION-Windows-x64-Setup.exe" | Out-File -Encoding ascii "build\Moodboost-$env:APP_VERSION-Windows-x64-Setup.exe.sha256"
 
       - name: Upload Windows Setup Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: Moodboost-Windows-x64-Setup
           path: |
             build/Moodboost-*-Windows-x64-Setup.exe
             build/Moodboost-*-Windows-x64-Setup.exe.sha256
+          retention-days: 14
 
   build-linux-appimage:
     name: Linux x86_64 Anylinux AppImage (pkgforge-dev/archlinux)
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     container: ghcr.io/pkgforge-dev/archlinux:latest
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+      CCACHE_NOHASHDIR: "true"
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+
+      - name: Restore ccache
+        uses: actions/cache@v6
+        with:
+          path: .ccache
+          key: ccache-linux-${{ github.sha }}
+          restore-keys: |
+            ccache-linux-
 
       - name: Preparing Container (pkgforge-dev/anylinux-setup-action)
         uses: pkgforge-dev/anylinux-setup-action@v6
@@ -265,19 +317,23 @@ jobs:
         run: /bin/sh ./packaging/linux/get-dependencies.sh
 
       - name: Make & Test Anylinux AppImage
+        if: github.event_name != 'pull_request'
         run: /bin/sh ./packaging/linux/make-appimage.sh
 
       - name: Upload Linux AppImage Artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v7
         with:
           name: Moodboost-Linux-x86_64-AppImage
           path: dist
+          retention-days: 14
 
   release:
     name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [ build-windows, build-linux-appimage ]
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
 
     steps:
       - name: Download Windows Setup artifact
@@ -302,6 +358,7 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true
+          fail_on_unmatched_files: true
           files: |
             release-assets/Moodboost-*-Windows-x64-Setup.exe
             release-assets/Moodboost-*-x86_64.AppImage

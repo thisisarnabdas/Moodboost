@@ -81,8 +81,8 @@ if(MOODBOOST_ENABLE_LTO)
     endif()
 endif()
 
-# Qt 6.12.0 exactly; each target/subdirectory requests the components it needs.
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS
+# Qt 6.12.x; each target/subdirectory requests the components it needs.
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS
     Core
     Gui
     Svg
@@ -102,9 +102,9 @@ find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS
 qt_standard_project_setup(REQUIRES 6.12)
 set(CMAKE_AUTOUIC OFF)
 
-message(STATUS "Moodboost requires Qt 6.12.0 exactly; found Qt ${Qt6_VERSION}")
-if(NOT Qt6_VERSION VERSION_EQUAL "6.12.0")
-    message(FATAL_ERROR "Qt 6.12.0 is required exactly (found ${Qt6_VERSION}).")
+message(STATUS "Moodboost requires Qt 6.12.x; found Qt ${Qt6_VERSION}")
+if(Qt6_VERSION VERSION_LESS "6.12.0" OR NOT Qt6_VERSION VERSION_LESS "6.13.0")
+    message(FATAL_ERROR "Qt 6.12.x is required (found ${Qt6_VERSION}).")
 endif()
 
 include(MoodboostDependencies)

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-find_package(Qt6 6.12.0 EXACT REQUIRED COMPONENTS Core)
+find_package(Qt6 6.12.0 REQUIRED COMPONENTS Core)
 
 add_library(mb_wellness STATIC
     services/AffirmationService.h
