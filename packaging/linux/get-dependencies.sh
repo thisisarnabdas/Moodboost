@@ -31,8 +31,9 @@ CC=clang CXX=clang++ cmake -S . -B build -G Ninja \
 	-DCMAKE_BUILD_TYPE=Release \
 	-DCMAKE_C_COMPILER=clang \
 	-DCMAKE_CXX_COMPILER=clang++ \
-	-DCMAKE_C_FLAGS=-fuse-ld=lld \
-	-DCMAKE_CXX_FLAGS=-fuse-ld=lld \
+	-DCMAKE_EXE_LINKER_FLAGS=-fuse-ld=lld \
+	-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld \
+	-DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld \
 	-DMOODBOOST_ENABLE_CCACHE=ON \
 	-DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build --parallel "$(nproc)"
