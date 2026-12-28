@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "games/logic/GameMoodTuning.h"
 #include "games/logic/TetrisEngine.h"
 
@@ -19,7 +21,7 @@ namespace moodboost::qml {
 
 class MainBridge;
 
-class Q_DECL_EXPORT TetrisBridge : public QObject {
+class MOODBOOST_QML_API TetrisBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by GamesBridge")

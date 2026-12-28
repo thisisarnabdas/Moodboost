@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/SecureBuffer.h"
 
 #include <QColor>
@@ -19,7 +21,7 @@ namespace moodboost::qml {
 /// (length, hasText, strengthScore, strengthFeedback). On submit, the owning
 /// bridge calls takePassphrase(), which moves the UTF-8 bytes into a
 /// SecureByteBuffer and immediately clears and recreates the editor state.
-class Q_DECL_EXPORT PassphraseField : public QQuickPaintedItem {
+class MOODBOOST_QML_API PassphraseField : public QQuickPaintedItem {
     Q_OBJECT
     QML_ELEMENT
 

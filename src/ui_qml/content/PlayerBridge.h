@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QMediaPlayer>
 #include <QObject>
 #include <QString>
@@ -15,7 +17,7 @@ class MainBridge;
 
 /// Owns the single QMediaPlayer and QAudioOutput used by the Library player.
 /// Only https streams are accepted; stopAndClear() wipes all playback state.
-class Q_DECL_EXPORT PlayerBridge : public QObject {
+class MOODBOOST_QML_API PlayerBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

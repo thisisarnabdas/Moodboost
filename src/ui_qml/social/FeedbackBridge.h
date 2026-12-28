@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QObject>
 #include <QString>
 #include <QtQml/qqmlregistration.h>
@@ -11,7 +13,7 @@ class MainBridge;
 
 /// QML bridge for the Feedback dialog (replaces FeedbackDialog). Stores only
 /// UI status; the draft message never outlives the QML call that submits it.
-class Q_DECL_EXPORT FeedbackBridge : public QObject {
+class MOODBOOST_QML_API FeedbackBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

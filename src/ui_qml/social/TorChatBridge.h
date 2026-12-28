@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "services/TorChatService.h"
 #include "services/TorDaemonManager.h"
 
@@ -61,7 +63,7 @@ private:
 /// QML bridge for the Anonymous Group Chat (Tor) screen.
 /// All message text passes the local built-in classifier before it is sent or
 /// displayed; no message contents are stored on disk.
-class Q_DECL_EXPORT TorChatBridge : public QObject {
+class MOODBOOST_QML_API TorChatBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

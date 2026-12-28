@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QElapsedTimer>
 #include <QMetaObject>
 #include <QObject>
@@ -15,7 +17,7 @@ namespace moodboost::qml {
 
 class MainBridge;
 
-class Q_DECL_EXPORT GratitudeBridge : public QObject {
+class MOODBOOST_QML_API GratitudeBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by GamesBridge")

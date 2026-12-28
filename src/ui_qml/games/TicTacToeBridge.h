@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #define MOODBOOST_TICTACTOE_WIDGET_CLASS 1
 #include "games/logic/TicTacToeEngine.h"
 #undef MOODBOOST_TICTACTOE_WIDGET_CLASS
@@ -19,7 +21,7 @@ namespace moodboost::qml {
 
 class MainBridge;
 
-class Q_DECL_EXPORT TicTacToeBridge : public QObject {
+class MOODBOOST_QML_API TicTacToeBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by GamesBridge")

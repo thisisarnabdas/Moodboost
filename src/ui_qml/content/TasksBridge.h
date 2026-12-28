@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QObject>
 #include <QPointer>
 #include <QString>
@@ -21,7 +23,7 @@ class MainBridge;
 
 /// Backs TasksPage and TaskEditDialog: task CRUD, filtering/sorting, manual
 /// drag reordering and the 25/5/15 minute Pomodoro focus timer.
-class Q_DECL_EXPORT TasksBridge : public QObject {
+class MOODBOOST_QML_API TasksBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

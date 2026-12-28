@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "games/logic/Board2048.h"
 #include "games/logic/GameMoodTuning.h"
 
@@ -16,7 +18,7 @@ namespace moodboost::qml {
 
 class MainBridge;
 
-class Q_DECL_EXPORT Game2048Bridge : public QObject {
+class MOODBOOST_QML_API Game2048Bridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by GamesBridge")

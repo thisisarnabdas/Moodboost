@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/Types.h"
 #include "wellness/SuggestionListModel.h"
 
@@ -30,7 +32,7 @@ namespace moodboost::qml {
 class MainBridge;
 
 /// QML bridge for the Home dashboard (HomePage.qml).
-class Q_DECL_EXPORT HomeBridge : public QObject {
+class MOODBOOST_QML_API HomeBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

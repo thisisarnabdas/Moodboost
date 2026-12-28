@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QMetaObject>
 #include <QObject>
 #include <QString>
@@ -26,7 +28,7 @@ class PassphraseField;
 /// QML bridge for Profile & Settings (replaces ProfileWidget).
 /// Holds editable form values separately from persisted settings so
 /// "Save All Settings" writes everything together.
-class Q_DECL_EXPORT ProfileBridge : public QObject {
+class MOODBOOST_QML_API ProfileBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

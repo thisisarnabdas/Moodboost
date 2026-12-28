@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "ai/SafetyFilter.h"
 #include "core/Types.h"
 
@@ -27,7 +29,7 @@ class MainBridge;
 
 /// In-memory chat transcript model for CompanionPage. Nothing in this model
 /// is persisted; it is cleared on lock, quit, or starting a new chat.
-class Q_DECL_EXPORT CompanionMessageModel : public QAbstractListModel {
+class MOODBOOST_QML_API CompanionMessageModel : public QAbstractListModel {
     Q_OBJECT
 
 public:
@@ -58,7 +60,7 @@ private:
 
 /// QML bridge for the Chat Companion screen. The transcript and model context
 /// are session-only in memory, mirroring Tor chat's privacy model.
-class Q_DECL_EXPORT CompanionBridge : public QObject {
+class MOODBOOST_QML_API CompanionBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

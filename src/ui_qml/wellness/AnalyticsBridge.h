@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QObject>
 #include <QPointer>
 #include <QVariantList>
@@ -15,7 +17,7 @@ namespace moodboost::qml {
 class MainBridge;
 
 /// QML bridge for the Analytics page (AnalyticsPage.qml).
-class Q_DECL_EXPORT AnalyticsBridge : public QObject {
+class MOODBOOST_QML_API AnalyticsBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

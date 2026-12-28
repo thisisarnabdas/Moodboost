@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/Types.h"
 #include "core/VaultService.h"
 #include "qml/ChatModerator.h"
@@ -53,7 +55,7 @@ class TaskRepository;
 
 namespace moodboost::qml {
 
-class Q_DECL_EXPORT MainBridge : public QObject {
+class MOODBOOST_QML_API MainBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON

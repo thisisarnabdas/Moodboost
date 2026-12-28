@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/PassphraseField.h"
 
 #include <QObject>
@@ -16,7 +18,7 @@ class MainBridge;
 /// Passphrases are never stored as strings on the bridge. Validation reads only
 /// non-secret metadata (length / strength / equality helper) from the fields,
 /// and creation moves both fields' contents straight into SecureByteBuffers.
-class Q_DECL_EXPORT VaultSetupBridge : public QObject {
+class MOODBOOST_QML_API VaultSetupBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QColor>
 #include <QObject>
 #include <QString>
@@ -13,7 +15,7 @@ namespace moodboost::qml {
 /// Application-wide Android Moodboost palette (warm cream/teal light, near-black teal dark),
 /// type scale, spacing and motion tokens. All visual values in QML come from
 /// this singleton; no QML file hard-codes colors or font sizes.
-class Q_DECL_EXPORT Theme : public QObject {
+class MOODBOOST_QML_API Theme : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON

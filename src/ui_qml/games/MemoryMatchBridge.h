@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "games/logic/MemoryMatchLogic.h"
 
 #include <QElapsedTimer>
@@ -17,7 +19,7 @@ namespace moodboost::qml {
 
 class MainBridge;
 
-class Q_DECL_EXPORT MemoryMatchBridge : public QObject {
+class MOODBOOST_QML_API MemoryMatchBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by GamesBridge")

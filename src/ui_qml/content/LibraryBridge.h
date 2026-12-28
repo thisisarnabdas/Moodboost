@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/Types.h"
 #include "content/PlayerBridge.h"
 
@@ -32,7 +34,7 @@ class MainBridge;
 /// Backs LibraryPage, LibraryItemDialog and PlayerView: Internet Archive search,
 /// offline cached fallback, favorites, AI search suggestions, readable text fetching
 /// and media stream resolution. All network state is cleared on vault lock.
-class Q_DECL_EXPORT LibraryBridge : public QObject {
+class MOODBOOST_QML_API LibraryBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

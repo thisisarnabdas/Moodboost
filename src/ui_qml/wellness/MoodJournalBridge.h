@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include <QObject>
 #include <QPointer>
 #include <QString>
@@ -19,7 +21,7 @@ namespace moodboost::qml {
 class MainBridge;
 
 /// QML bridge for the Mood Journal page (MoodJournalPage.qml).
-class Q_DECL_EXPORT MoodJournalBridge : public QObject {
+class MOODBOOST_QML_API MoodJournalBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")

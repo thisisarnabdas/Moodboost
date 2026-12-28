@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #pragma once
 
+#include "core/Export.h"
+
 #include "core/PassphraseField.h"
 
 #include <QObject>
@@ -14,7 +16,7 @@ class MainBridge;
 
 /// Backs the "Unlock Moodboost Vault" screen. Keeps the failed-attempt backoff
 /// countdown in sync with VaultService::remainingBackoffSeconds().
-class Q_DECL_EXPORT UnlockBridge : public QObject {
+class MOODBOOST_QML_API UnlockBridge : public QObject {
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Provided by MainBridge")
