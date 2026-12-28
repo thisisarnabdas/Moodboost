@@ -66,10 +66,13 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v6
         with:
-          path: .ccache
-          key: ccache-windows-${{ github.sha }}
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-windows-${{ github.run_id }}
           restore-keys: |
             ccache-windows-
+
+      - name: Prepare ccache directory
+        run: New-Item -ItemType Directory -Force -Path .ccache | Out-Null
 
       - name: Setup MSYS2 CLANG64 toolchain & dependencies
         id: msys2
@@ -288,6 +291,13 @@ jobs:
             build/Moodboost-*-Windows-x64-Setup.exe.sha256
           retention-days: 14
 
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-windows-${{ github.run_id }}
+
   build-linux-appimage:
     name: Linux x86_64 Anylinux AppImage (pkgforge-dev/archlinux)
     runs-on: ubuntu-24.04
@@ -307,10 +317,13 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v6
         with:
-          path: .ccache
-          key: ccache-linux-${{ github.sha }}
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-linux-${{ github.run_id }}
           restore-keys: |
             ccache-linux-
+
+      - name: Prepare ccache directory
+        run: mkdir -p .ccache
 
       - name: Preparing Container (pkgforge-dev/anylinux-setup-action)
         uses: pkgforge-dev/anylinux-setup-action@v6
@@ -329,6 +342,13 @@ jobs:
           name: Moodboost-Linux-x86_64-AppImage
           path: dist
           retention-days: 14
+
+      - name: Save ccache
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-linux-${{ github.run_id }}
 
   release:
     name: Publish GitHub Release

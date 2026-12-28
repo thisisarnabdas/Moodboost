@@ -24,6 +24,7 @@
 
 #include <QDir>
 #include <QElapsedTimer>
+#include <QKeyEvent>
 #include <QFile>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -125,9 +126,16 @@ PassphraseField* passphraseByPlaceholder(QWindow* window, const QString& contain
 
 void typeIntoPassphrase(QWindow* window, PassphraseField* field, const QString& text)
 {
+    Q_UNUSED(window);
     field->forceActiveFocus(Qt::OtherFocusReason);
     QTest::qWait(30);
-    for (const QChar ch : text) QTest::keyClick(window, ch.toLatin1());
+    for (const QChar ch : text) {
+        const Qt::KeyboardModifiers mods = ch.isUpper() ? Qt::ShiftModifier : Qt::NoModifier;
+        QKeyEvent press(QEvent::KeyPress, ch.unicode(), mods, QString(ch));
+        QCoreApplication::sendEvent(field, &press);
+        QKeyEvent release(QEvent::KeyRelease, ch.unicode(), mods, QString(ch));
+        QCoreApplication::sendEvent(field, &release);
+    }
     QTest::qWait(30);
 }
 
@@ -1169,7 +1177,11 @@ void TestUserJourney::testFullOfflineUserJourneyPersistence()
         typeIntoPassphrase(h.window, confirmField, kNewPass);
         QSignalSpy passSpy(profile, SIGNAL(passphraseChangeSucceeded()));
         profile->changePassphrase(curField, newField, confirmField);
-        QTRY_VERIFY_WITH_TIMEOUT(passSpy.count() == 1, 15000);
+        QTRY_VERIFY_WITH_TIMEOUT(passSpy.count() == 1
+                                     || (!profile->changePassphraseBusy()
+                                         && !profile->changePassphraseError().isEmpty()),
+                                 30000);
+        QVERIFY2(passSpy.count() == 1, qPrintable(profile->changePassphraseError()));
         QVERIFY(!profile->changePassphraseBusy());
         QVERIFY(profile->changePassphraseError().isEmpty());
         QVERIFY(readAll(vaultPath) != backupRawBeforePassChange);

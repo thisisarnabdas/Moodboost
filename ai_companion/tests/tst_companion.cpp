@@ -85,6 +85,18 @@ public:
     bool wrongContentRangeOnce = false;
     qint64 overlongBytes = 0;
 
+    ~LocalArtifactServer() override
+    {
+        // QTcpSocket children of m_server are destroyed after this object's
+        // members. Detach their lambdas first so socket teardown cannot call
+        // back into m_buffers once it has already been destroyed.
+        const auto sockets = m_server.findChildren<QTcpSocket*>();
+        for (QTcpSocket* socket : sockets) {
+            QObject::disconnect(socket, nullptr, this, nullptr);
+        }
+        m_buffers.clear();
+    }
+
     bool listen()
     {
         connect(&m_server, &QTcpServer::newConnection, this, &LocalArtifactServer::onNewConnection);
