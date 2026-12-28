@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Moodboost 2.0.0 Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
+; Moodboost 2.0.2 Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
 
 Unicode True
 ManifestDPIAware true
@@ -11,7 +11,7 @@ SetCompressorDictSize 32
 
 !define APP_NAME "Moodboost"
 !ifndef APP_VERSION
-  !define APP_VERSION "2.0.1"
+  !define APP_VERSION "2.0.2"
 !endif
 !define APP_PUBLISHER "Arnab Das"
 !define APP_EXE "moodboost.exe"

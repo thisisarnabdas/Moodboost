@@ -67,7 +67,7 @@ int main(int argc, char* argv[])
     QGuiApplication app(argc, argv);
     app.setApplicationName(QStringLiteral("Moodboost"));
     app.setApplicationDisplayName(QStringLiteral("Moodboost"));
-    app.setApplicationVersion(QStringLiteral("2.0.1"));
+    app.setApplicationVersion(QStringLiteral("2.0.2"));
     app.setOrganizationName(QStringLiteral("Moodboost"));
     app.setDesktopFileName(QStringLiteral("io.moodboost.Moodboost"));
     app.setWindowIcon(QIcon(QStringLiteral(":/icons/app_logo.png")));

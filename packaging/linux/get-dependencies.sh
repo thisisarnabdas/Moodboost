@@ -76,4 +76,4 @@ echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
 
 # Write version to ~/version so appimagetool reads it automatically (per Anylinux AGENTS.md)
-printf '%s\n' "${APP_VERSION:-2.0.0}" > ~/version
+printf '%s\n' "${APP_VERSION:-2.0.2}" > ~/version

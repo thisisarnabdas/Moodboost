@@ -19,6 +19,7 @@
   </description>
   <launchable type="desktop-id">io.moodboost.Moodboost.desktop</launchable>
   <releases>
+    <release version="2.0.2" date="2026-12-29"/>
     <release version="2.0.0" date="2026-12-11"/>
   </releases>
 </component>

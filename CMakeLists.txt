@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.22)
 
 project(Moodboost
-    VERSION 2.0.1
+    VERSION 2.0.2
     DESCRIPTION "Privacy-first offline-capable desktop wellness companion"
     LANGUAGES C CXX
 )
