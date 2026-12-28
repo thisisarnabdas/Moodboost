@@ -20,12 +20,17 @@
 
 ## Screenshots
 
-| | |
+| Light theme | Dark theme |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-home.png" width="480" alt="Moodboost Home with daily affirmation and mood check-in" /> | <img src="docs/screenshots/desktop-journal.png" width="480" alt="Mood Journal entry form" /> |
-| <img src="docs/screenshots/desktop-analytics.png" width="480" alt="Analytics with streak cards and mood charts" /> | <img src="docs/screenshots/desktop-library.png" width="480" alt="Wellness Library search and filters" /> |
-| <img src="docs/screenshots/desktop-tasks.png" width="480" alt="To-Do list and Pomodoro focus timer" /> | <img src="docs/screenshots/desktop-games.png" width="480" alt="Mindfulness and Games hub" /> |
-| <img src="docs/screenshots/desktop-companion.png" width="480" alt="On-device AI Companion start screen" /> | <img src="docs/screenshots/desktop-profile.png" width="480" alt="Profile and Settings screen" /> |
+| <img src="docs/screenshots/light-home.png" width="480" alt="Moodboost Home in light theme" /> | <img src="docs/screenshots/dark-home.png" width="480" alt="Moodboost Home in dark theme" /> |
+| <img src="docs/screenshots/light-journal.png" width="480" alt="Mood Journal in light theme" /> | <img src="docs/screenshots/dark-journal.png" width="480" alt="Mood Journal in dark theme" /> |
+| <img src="docs/screenshots/light-analytics.png" width="480" alt="Analytics in light theme" /> | <img src="docs/screenshots/dark-analytics.png" width="480" alt="Analytics in dark theme" /> |
+| <img src="docs/screenshots/light-library.png" width="480" alt="Wellness Library in light theme" /> | <img src="docs/screenshots/dark-library.png" width="480" alt="Wellness Library in dark theme" /> |
+| <img src="docs/screenshots/light-tasks.png" width="480" alt="To-Do and Focus Timer in light theme" /> | <img src="docs/screenshots/dark-tasks.png" width="480" alt="To-Do and Focus Timer in dark theme" /> |
+| <img src="docs/screenshots/light-games.png" width="480" alt="Mindfulness and Games in light theme" /> | <img src="docs/screenshots/dark-games.png" width="480" alt="Mindfulness and Games in dark theme" /> |
+| <img src="docs/screenshots/light-companion.png" width="480" alt="AI Companion in light theme" /> | <img src="docs/screenshots/dark-companion.png" width="480" alt="AI Companion in dark theme" /> |
+| <img src="docs/screenshots/light-tor.png" width="480" alt="Anonymous Group Chat over Tor in light theme" /> | <img src="docs/screenshots/dark-tor.png" width="480" alt="Anonymous Group Chat over Tor in dark theme" /> |
+| <img src="docs/screenshots/light-profile.png" width="480" alt="Profile and Settings in light theme" /> | <img src="docs/screenshots/dark-profile.png" width="480" alt="Profile and Settings in dark theme" /> |
 
 ## What changed in the overhaul
 
