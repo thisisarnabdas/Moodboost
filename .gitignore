@@ -17,12 +17,7 @@ AppDir/
 *.pdb
 
 # User encrypted vaults, AI models, and runtime data (never commit)
-*.db
-*.db-wal
-*.db-shm
-*.mbbackup
-*.gguf
-vault.meta
+*.jwe
 
 # IDE & OS files
 .vscode/
@@ -30,3 +25,7 @@ vault.meta
 *.user
 .DS_Store
 Thumbs.db
+
+# Python bytecode
+__pycache__/
+*.pyc

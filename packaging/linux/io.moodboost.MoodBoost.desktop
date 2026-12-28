@@ -7,5 +7,5 @@ Exec=moodboost
 Icon=moodboost
 Terminal=false
 Categories=Utility;Qt;
-Keywords=mood;journal;wellness;encrypted;sqlcipher;tor;ai;mindfulness;
-StartupWMClass=io.moodboost.MoodBoost
+Keywords=mood;journal;wellness;encrypted;jwe;tor;ai;mindfulness;
+StartupWMClass=io.moodboost.Moodboost

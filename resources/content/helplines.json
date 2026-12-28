@@ -29,11 +29,11 @@
       "emergency": "911",
       "services": [
         {
-          "name": "Talk Suicide Canada",
-          "phone": "1-833-456-4566",
-          "sms": "Text 45645",
+          "name": "988 Suicide Crisis Helpline",
+          "phone": "988",
+          "sms": "Call or text 988",
           "hours": "24/7",
-          "url": "https://talksuicide.ca/"
+          "url": "https://988.ca/"
         },
         {
           "name": "Kids Help Phone",
@@ -135,10 +135,10 @@
       "services": [
         {
           "name": "Kaan Pete Roi",
-          "phone": "+880 1779 554391",
+          "phone": "+880 9612-119911",
           "sms": "",
-          "hours": "Daily 12pm-12am",
-          "url": "http://www.kaanpeteroi.org/"
+          "hours": "Daily 3pm-3am",
+          "url": "https://kaanpeteroi.org/helpline-service/"
         }
       ]
     },

@@ -1,202 +1,212 @@
 <div align="center">
 
-<img src="resources/icons/app_logo.svg" alt="Moodboost Logo" width="112" height="112" />
+<img src="resources/icons/app_logo.svg" alt="Moodboost logo" width="112" height="112" />
 
 # Moodboost
 
-### Your private, calm desktop space for daily well-being, with **Strong Vault Encryption**, a **100% On-Device AI Companion**, and **Anonymous Tor Community Chat**.
+### A private desktop space for mood tracking, journaling, and quiet reflection. Built with Qt 6 and C++23.
 
-[![Build & Package](https://img.shields.io/github/actions/workflow/status/thisisarnabdas/MoodBoost/build-and-release.yml?style=for-the-badge&logo=github&label=Builds&color=41CD52)](https://github.com/thisisarnabdas/MoodBoost/actions/workflows/build-and-release.yml)
-[![Free & Open Source](https://img.shields.io/badge/100%25_Free_%26_Open_Source-GPLv3-2EA043?style=for-the-badge&logo=gnu)](LICENSE)
-[![Strong Encryption](https://img.shields.io/badge/Strong_Encryption-Password_Locked_Vault-1F6FEB?style=for-the-badge&logo=lock&logoColor=white)](#standout-features)
-[![On-Device AI](https://img.shields.io/badge/On--Device_AI-100%25_Private_%26_Offline-FF6B6B?style=for-the-badge)](#standout-features)
-[![Tor Anonymous Chat](https://img.shields.io/badge/Anonymous_Chat-Built--In_Tor-7D4698?style=for-the-badge&logo=torproject&logoColor=white)](#standout-features)
-[![Windows](https://img.shields.io/badge/Windows-Installer-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#download--get-started)
-[![Linux](https://img.shields.io/badge/Linux-AppImage-F5A623?style=for-the-badge&logo=linux&logoColor=white)](#download--get-started)
+[![Build & Package](https://img.shields.io/github/actions/workflow/status/thisisarnabdas/Moodboost/build-and-release.yml?style=for-the-badge&logo=github&label=Builds&color=41CD52)](https://github.com/thisisarnabdas/Moodboost/actions/workflows/build-and-release.yml)
+[![GPL-3.0-or-later](https://img.shields.io/badge/License-GPLv3-2EA043?style=for-the-badge&logo=gnu)](LICENSE)
+[![Qt 6.12](https://img.shields.io/badge/Qt-6.12.0-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://www.qt.io/)
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)](#build-from-source)
+[![ChatGuard](https://img.shields.io/badge/Local_Moderation-ChatGuard-0F766E?style=for-the-badge&logo=shield&logoColor=white)](https://github.com/thisisarnabdas/chatguard)
 
-**No accounts. No ads. No tracking. Just a peaceful place to check in with yourself every day.**
+**No accounts. No ads. No tracking. Everything stays on your computer.**
 
-[Standout Features](#standout-features) &middot; [Everything Inside](#everything-else-inside-moodboost) &middot; [Privacy Promise](#your-privacy-comes-first) &middot; [Download](#download--get-started) &middot; [Developers](#for-developers)
+[What changed](#what-changed-in-the-overhaul) &middot; [Screenshots](#screenshots) &middot; [Features](#everything-inside) &middot; [ChatGuard](#chatguard) &middot; [Download](#download-and-run) &middot; [Build](#build-from-source)
 
 </div>
 
-## 📸 Screenshots
+## Screenshots
 
 | | |
 | :---: | :---: |
-| <img src="docs/screenshots/desktop-home.png" width="460" alt="Moodboost Home dashboard" /> | <img src="docs/screenshots/desktop-journal.png" width="460" alt="Mood Journal" /> |
-| <img src="docs/screenshots/desktop-analytics.png" width="460" alt="Analytics" /> | <img src="docs/screenshots/desktop-tasks.png" width="460" alt="To-Do and Focus Timer" /> |
-| <img src="docs/screenshots/desktop-games.png" width="460" alt="Mindfulness and Games" /> | |
+| <img src="docs/screenshots/desktop-home.png" width="480" alt="Moodboost Home with daily affirmation and mood check-in" /> | <img src="docs/screenshots/desktop-journal.png" width="480" alt="Mood Journal entry form" /> |
+| <img src="docs/screenshots/desktop-analytics.png" width="480" alt="Analytics with streak cards and mood charts" /> | <img src="docs/screenshots/desktop-library.png" width="480" alt="Wellness Library search and filters" /> |
+| <img src="docs/screenshots/desktop-tasks.png" width="480" alt="To-Do list and Pomodoro focus timer" /> | <img src="docs/screenshots/desktop-games.png" width="480" alt="Mindfulness and Games hub" /> |
+| <img src="docs/screenshots/desktop-companion.png" width="480" alt="On-device AI Companion start screen" /> | <img src="docs/screenshots/desktop-profile.png" width="480" alt="Profile and Settings screen" /> |
 
----
+## What changed in the overhaul
 
-## <img src="resources/icons/readme/star.svg" width="26" height="26" align="absmiddle" alt="" /> Standout Features
+Moodboost used to be a Qt Widgets app backed by SQLCipher, Botan, and llama.cpp. The new version keeps the same calm desktop idea and replaces almost everything underneath. The result is smaller and fits better on modest hardware.
 
-### <img src="resources/icons/readme/encryption.svg" width="24" height="24" align="absmiddle" alt="" /> Strong Encryption for Your Personal Vault
-> **Your moods, journal entries, tasks, gratitude notes, and AI chats stay locked behind strong encryption on your own computer.**
+### A native Qt Quick interface
 
-- **Password-Protected Vault:** Every word you write is locked on your device with your master password, so nobody else can read it without your key.
-- **Full Vault Control:** Create new vaults, open existing ones anytime, change your master password safely, or export and import encrypted backups whenever you like.
-- **Smart Auto-Lock:** Automatically locks your vault after a few minutes away or when you minimize the window, clearing everything on screen right away.
-- **Zero Cloud Storage:** There are no accounts, no remote servers, and no unencrypted copies left behind. You can also securely wipe all data with a single confirmation.
+Every screen is now QML. Long pages use native `ListView` and `ScrollView` controls instead of hand-built scrolling, page transitions run on the render thread, and the default window opens at 1100x780 so the left sidebar fits without scrolling. Moodboost ships with automatic, light, and dark themes, text sizes from 85% to 150%, reduced-motion support, and English, Spanish, and Bengali translations.
 
----
+The interface also got a full visual pass: calmer spacing, consistent cards and pills, a redesigned AI Companion with prompt chips and an animated typing state, and a cleaner Tor chat layout.
 
-### <img src="resources/icons/readme/ai.svg" width="24" height="24" align="absmiddle" alt="" /> 100% Private On-Device AI Companion
-> **A supportive AI listener that lives entirely on your own computer, with zero cloud servers, zero accounts, and zero subscriptions.**
+### A single-file JWE vault
 
-- **Completely Private:** Your conversations and reflections stay on your computer and are never sent anywhere online.
-- **Works Offline:** Download an AI companion model once with a single click, and you can chat anytime, even with your Wi-Fi turned off.
-- **Two Easy Options:** Choose a fuller companion or a lighter, faster version for everyday laptops, or pick your own local model file.
-- **Save or Keep Temporary:** Keep past chats locked inside your encrypted vault, or turn saving off so conversations disappear as soon as you close or lock the app.
-- **Built-In Care:** Notices tough moments and gently offers real-world support and crisis helplines whenever you might need them.
+The old encrypted database is gone. A journal is now one JWE file written with cjose, Jansson, and OpenSSL 3. It uses `PBES2-HS512+A256KW` key wrapping and `A256GCM` content encryption, with PBKDF2-SHA512 at 600,000 iterations by default (accepted range: 300,000 to 1,000,000).
 
----
+Writes are debounced and encrypted on a worker thread. Lock, backup, passphrase changes, and app exit still flush synchronously. Theme, language, and text-size preferences live in the authenticated protected header so the unlock screen can style itself before decryption. Backups are encrypted vault files, and secure wipe removes the vault after confirmation. SQLCipher, SQLite, Botan, GPG, and the old plaintext metadata paths are gone.
 
-### <img src="resources/icons/readme/tor.svg" width="24" height="24" align="absmiddle" alt="" /> 1-Click Anonymous Community Chat over Tor
-> **Talk with others who care about daily well-being, completely anonymously, with no sign-up and no saved history.**
+### AI that runs on your machine
 
-- **Built-In Anonymity:** Join the shared Moodboost community room privately over the **Tor** network using a random nickname (such as `CalmOwl482`) that is never connected to your real name or journal.
-- **1-Click Setup:** Tor is bundled and ready to use. Just click once to start it or update to the latest official release automatically with live progress.
-- **No Trace Left Behind:** Messages stay only while you are chatting and disappear the moment you disconnect or lock your vault. No profiles, no sign-ups, and no stored chat logs.
-- **Always Your Choice:** Both the AI Companion and Anonymous Tor Chat stay **off by default** until you choose to turn them on in Settings.
+The companion runs on MNN 3.6.2, compiled as a CPU-only static library with the rest of the app's minimal dependency stack. The model is downloaded from inside the app when you choose to enable it and is never bundled in the installer. Conversations stay in memory for the session and are cleared on New Chat, Clear Chat, lock, or exit.
 
----
+Replies pass through a deterministic sanitizer that removes em dashes, affirmations rotate through focus themes and avoid recent repeats, and crisis phrases route to support resources instead of being treated as rule breaking. The old llama.cpp runtime is removed.
 
-## <img src="resources/icons/readme/sparkles.svg" width="26" height="26" align="absmiddle" alt="" /> Everything Else Inside Moodboost
+### A calmer, safer Tor room
 
-| | Feature | What It Does for You |
+Anonymous Group Chat has a new layout: connection header with one pill-shaped Connect button, privacy notice, chat panel, participant sidebar, and a fixed composer. The Connect button fills with real setup progress while Tor starts, then fills red while disconnecting. Bootstrapping progress lives in the status line and button fill instead of a separate progress card.
+
+The chat stays ephemeral. Messages, participants, and aliases live in memory and disappear when you disconnect or lock Moodboost. Local moderation checks every outgoing and incoming message before it appears.
+
+### ChatGuard
+
+Mood moderation moved into a small local classifier called [ChatGuard](https://github.com/thisisarnabdas/chatguard). The shipped model is a 1.28 MB hashed TF-IDF + logistic regression file with 80,000 features, running on a worker thread. It blocks links, phone numbers, and email addresses with a notice only, blocks severe abuse with a seven-day chat lock, and keeps per-sender mute and block lists local.
+
+The model was retrained with permissively licensed Bengali and Banglish corpora (CC BY 4.0) so common slurs and spelling variants are caught without a runtime blocklist. Full attribution and training steps are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### A smaller base
+
+The app links only what it uses: Qt 6.12, OpenSSL 3, vendored cjose and Jansson, and static MNN. Third-party libraries dead-strip at link time, resources are split and compressed, and CMake offers opt-in LTO, unity builds, PCH, and ccache. A single build script runs 10 Qt Test suites plus an architecture check that enforces module boundaries, dependency direction, and legacy-removal rules.
+
+## Everything inside
+
+| | Feature | What it does |
 | :---: | :--- | :--- |
-| <img src="resources/icons/readme/mood.svg" width="44" height="44" alt="Mood" /> | **Mood Journal & Visual Insights** | Check in with 12 everyday emotions, add private notes, build daily streaks, unlock milestone badges, and see your week at a glance with clear, friendly charts. |
-| <img src="resources/icons/readme/library.svg" width="44" height="44" alt="Library" /> | **Mood-Matched Books, Music & Talks** | Automatically suggests free books, quotes, calming songs, motivational speeches, and relaxing videos from the Internet Archive matched to how you feel, complete with cover thumbnails and built-in reading or playback. |
-| <img src="resources/icons/readme/breathing.svg" width="44" height="44" alt="Breathing" /> | **Breathing & Gratitude Tools** | Slow down with guided **Box Breathing** and **4-7-8 Breathing**, or write in a private **Gratitude Journal** with 60 thoughtful prompts. |
-| <img src="resources/icons/readme/games.svg" width="44" height="44" alt="Games" /> | **6 Relaxing Offline Games** | Take a mindful break with **Snake**, **Tic Tac Toe**, **Memory Match**, **2048**, **Minesweeper**, and **Tetris**, with optional mood-friendly pacing and gentle sound effects. |
-| <img src="resources/icons/readme/tasks.svg" width="44" height="44" alt="Tasks" /> | **Calm To-Do List & Focus Timer** | Keep track of daily tasks across *Today*, *Upcoming*, and *Completed*, paired with a built-in Pomodoro focus timer. |
+| <img src="resources/icons/readme/mood.svg" width="42" height="42" alt="" /> | **Mood Journal and charts** | Check in with 12 emotions, add private notes, build streaks, unlock milestone badges, and review only your own mood history. |
+| <img src="resources/icons/readme/library.svg" width="42" height="42" alt="" /> | **Wellness Library** | Search free books, quotes, music, talks, and videos from the Internet Archive by mood. Off by default; cached items stay in your vault. |
+| <img src="resources/icons/readme/tasks.svg" width="42" height="42" alt="" /> | **Tasks and focus timer** | Keep daily tasks in Today, Upcoming, and Completed views with tags, due dates, and a built-in Pomodoro timer. |
+| <img src="resources/icons/readme/breathing.svg" width="42" height="42" alt="" /> | **Breathing and gratitude** | Follow Box Breathing or 4-7-8 breathing, and keep a gratitude journal with 60 prompts. |
+| <img src="resources/icons/readme/games.svg" width="42" height="42" alt="" /> | **Six offline games** | Snake, Tic Tac Toe, Memory Match, 2048, Minesweeper, and Tetris with gentle sound effects and optional mood-aware pacing. |
+| <img src="resources/icons/readme/ai.svg" width="42" height="42" alt="" /> | **On-device AI Companion** | A private listening space that runs locally, works offline after one model download, and clears its transcript on lock or exit. |
+| <img src="resources/icons/readme/tor.svg" width="42" height="42" alt="" /> | **Anonymous Tor chat** | A shared room over Tor with random aliases, local moderation, and no saved history. Off until you enable it. |
+| <img src="resources/icons/readme/care.svg" width="42" height="42" alt="" /> | **Gentle care** | 300 daily affirmations, optional reminders, a private quick note, and crisis and support helplines by country. |
 
----
-
-## <img src="resources/icons/readme/palette.svg" width="26" height="26" align="absmiddle" alt="" /> Designed to Feel Effortless
-
-| | |
-| :---: | :--- |
-| <img src="resources/icons/readme/palette.svg" width="40" height="40" alt="" /> | **Fits Right In:** Clean, clutter-free desktop design with **Automatic**, **Light**, and **Dark** themes that match your computer. |
-| <img src="resources/icons/readme/globe.svg" width="40" height="40" alt="" /> | **Speaks Your Language:** Available in **English**, **Español**, and **বাংলা (Bengali)** with adjustable text size from 85% to 150%. |
-| <img src="resources/icons/readme/care.svg" width="40" height="40" alt="" /> | **Gentle Care Built In:** Includes 300 uplifting daily affirmations, optional quiet daily check-in reminders, and quick access to crisis and support helplines across 12 countries. |
-| <img src="resources/icons/readme/offline.svg" width="40" height="40" alt="" /> | **Works Great Offline Too:** Your journal, mood charts, tasks, breathing exercises, gratitude prompts, AI Companion, and all 6 games work completely without internet. Whenever you are online, Moodboost loads fresh mood-matched books, songs, speeches, and videos from the Internet Archive. |
-
----
-
-## <img src="resources/icons/readme/privacy.svg" width="26" height="26" align="absmiddle" alt="" /> Your Privacy Comes First
+## Privacy and security
 
 > [!TIP]
-> **Your thoughts belong only to you.**
-> - **No accounts or cloud storage:** Your moods, notes, tasks, and favorites stay encrypted right on your own computer.
-> - **Password-protected vault:** Create a new vault, open an existing one, lock it with one click, or export an encrypted backup file whenever you want.
-> - **Zero tracking or ads:** Moodboost never collects analytics, never shows ads, and never sells or shares your personal data.
-> - **You stay in control:** Optional features like the **On-Device AI Companion** and **Anonymous Tor Community Chat** stay completely turned off until you decide to turn them on in Settings.
+> Your journal is encrypted on your device. Moodboost has no accounts, no analytics, and no ads.
 
----
+- **One encrypted file per journal.** No plaintext database, no sidecar metadata.
+- **Automatic locking.** Lock manually, after idle time, or when the window is minimized.
+- **Encrypted backups.** Export and import backups without leaving them readable.
+- **Optional network features stay off until you turn them on.** Internet Archive search and Tor chat are disabled by default. The AI model downloads only when you ask for it.
+- **Local moderation.** ChatGuard runs on the same machine and keeps no message contents.
 
-## <img src="resources/icons/readme/download.svg" width="26" height="26" align="absmiddle" alt="" /> Download & Get Started
+## ChatGuard
 
-Grab the latest ready-to-use release for your computer from the [**Releases**](https://github.com/thisisarnabdas/MoodBoost/releases) page:
+[ChatGuard](https://github.com/thisisarnabdas/chatguard) is the local moderation engine used by Moodboost's Tor chat. It ships in its own repository with the C++ engine, the `chatguard_stage1.bin` model, the Python training pipeline, golden vectors, and adversarial tests.
 
-| | Platform | File | How to Start |
-| :---: | :--- | :--- | :--- |
-| <img src="resources/icons/readme/windows.svg" width="44" height="44" alt="Windows" /> | **Windows** | `MoodBoost-<version>-Windows-x64-Setup.exe` | Double-click the installer and follow the quick setup. No administrator password is needed, and everything is bundled and ready to go. |
-| <img src="resources/icons/readme/linux.svg" width="44" height="44" alt="Linux" /> | **Linux** | `MoodBoost-<version>-anylinux-x86_64.AppImage` | Make the file executable and double-click (or run it in your terminal). Works out of the box across major Linux distributions with native Wayland and X11 support. |
+Highlights:
+
+- 1.28 MB hashed TF-IDF + logistic regression model (80,000 features) in a small custom binary format
+- Word 1-2 and character 3-6 n-grams for English, Bengali script, and Banglish
+- Advisory nudge at 0.45 and block threshold at 0.85
+- Contact-info guard for links, phone numbers, and email addresses before scoring
+- Anti-evasion views for leetspeak, spacing, punctuation, homoglyphs, and Banglish spelling variants
+- Optional Stage 2 ONNX classifier, off by default
+- No network access and no built-in slur list
+
+## Download and run
+
+Builds are produced by GitHub Actions on every push to `main` and on version tags. Check the [Releases](https://github.com/thisisarnabdas/Moodboost/releases) page or the latest workflow artifacts.
+
+| Platform | File | How to start |
+| :--- | :--- | :--- |
+| Windows x64 | `Moodboost-<version>-Windows-x64-Setup.exe` | Run the installer and follow the steps. No administrator password is needed. |
+| Linux x86_64 | `Moodboost-<version>-anylinux-x86_64.AppImage` | Make it executable and run it. Bundles Qt, Tor, and the media plugins. |
 
 ```bash
-# Quick start on Linux
 chmod +x Moodboost-*-x86_64.AppImage
 ./Moodboost-*-x86_64.AppImage
 ```
 
----
+The Windows build uses MSYS2 CLANG64 with Clang and lld and bundles the official Tor Expert Bundle. The Linux AppImage is built on Arch with Clang and lld and bundles Tor through its packaging scripts. The AI model is downloaded separately from inside the app.
 
-## <img src="resources/icons/readme/developer.svg" width="26" height="26" align="absmiddle" alt="" /> For Developers
+## Build from source
 
-### <img src="resources/icons/readme/folder.svg" width="22" height="22" align="absmiddle" alt="" /> Project Structure
+### Requirements
 
-```text
-moodboost/
-├── .github/workflows/       # Automated Windows installer & Linux AppImage CI builds
-├── cmake/                   # CMake helper modules
-├── packaging/
-│   ├── linux/               # Anylinux AppImage packaging scripts (Arch + quick-sharun)
-│   └── windows/             # NSIS Windows installer script
-├── resources/
-│   ├── ai/                  # Local AI model registry & safety definitions
-│   ├── content/             # Built-in affirmations, gratitude prompts & helplines
-│   ├── fonts/               # Bundled fallback fonts
-│   ├── icons/               # App icon, UI SVG icons & README SVG icons
-│   └── sounds/              # Gentle game & mindfulness sound effects
-├── src/
-│   ├── ai/                  # On-device llama.cpp runner, model manager & safety filter
-│   ├── app/                 # Entry point & MainWindow shell
-│   ├── charts/              # Custom QPainter mood distribution & trend charts
-│   ├── core/                # Encrypted SQLCipher database, Argon2id KDF, vault & schema
-│   ├── games/               # Breathing exercise, Gratitude Journal & 6 offline games
-│   ├── models/              # Qt item models (moods, tasks, Internet Archive results)
-│   ├── repositories/        # Encrypted data repositories
-│   ├── services/            # Internet Archive, Tor chat/daemon, streaks, reminders & themes
-│   └── ui/                  # Native Qt 6 Widgets screens & dialogs
-├── tests/
-│   └── fixtures/            # Automated Qt Test suites & mock fixtures
-├── translations/            # Qt Linguist files (en, es, bn)
-└── CMakeLists.txt           # Top-level CMake build configuration
-```
+- Qt **6.12.0** exactly (`Core`, `Gui`, `Svg`, `Network`, `Multimedia`, `Concurrent`, `LinguistTools`, `Qml`, `Quick`, `QuickControls2`, `QuickLayouts`, `QuickDialogs2`, `Test`, `LabsPlatform`)
+- C++23 compiler with Clang and lld
+- CMake 3.22 or newer, Ninja
+- OpenSSL 3 development files
+- Python 3 with `numpy`, `scipy`, `scikit-learn` when retraining ChatGuard
+- Network access on the first configure so CMake can fetch MNN 3.6.2
 
-### <img src="resources/icons/readme/build.svg" width="22" height="22" align="absmiddle" alt="" /> Building from Source
+### Windows (MSYS2 CLANG64)
 
-#### Prerequisites
-- **C++20 compiler** (GCC 13+, Clang 16+, or MinGW-w64 UCRT64)
-- **CMake >= 3.21** and **Ninja**
-- **Qt >= 6.5 LTS**: `Core`, `Gui`, `Widgets`, `Network`, `Multimedia`, `MultimediaWidgets`, `Concurrent`, `LinguistTools`, `Test` (plus `qt6-wayland` on Linux)
-- **SQLCipher 4.x**, **OpenSSL 3**, **Botan 3.x**
-- `SQLiteCpp` and `llama.cpp` (fetched automatically via CMake `FetchContent` if not pre-installed)
-
-#### Windows (MSYS2 UCRT64)
 ```powershell
-$env:PATH = "C:\msys64\ucrt64\bin;C:\msys64\usr\bin;$env:PATH"
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+$env:PATH = "C:\msys64\clang64\bin;C:\msys64\usr\bin;$env:PATH"
+
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release `
+  -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ `
+  -DCMAKE_C_FLAGS="-fuse-ld=lld" -DCMAKE_CXX_FLAGS="-fuse-ld=lld"
+
 cmake --build build --parallel 8
+
+$env:QT_QPA_PLATFORM = "offscreen"
 ctest --test-dir build --output-on-failure
+python tools/check_architecture.py
 ```
 
-To build the NSIS Windows installer locally (requires `mingw-w64-ucrt-x86_64-nsis`):
+Build the NSIS installer after the app builds:
+
 ```powershell
-makensis.exe packaging\windows\moodboost.nsi
+makensis.exe /DAPP_VERSION="2.0.1" packaging\windows\moodboost.nsi
 ```
 
-#### Linux (Arch / Ubuntu / Debian)
+### Linux
+
+The AppImage build uses the scripts in `packaging/linux/`:
+
 ```bash
-# Ubuntu 24.04 / Debian dependencies
-sudo apt-get update
-sudo apt-get install -y build-essential cmake ninja-build pkg-config git \
-  qt6-base-dev qt6-svg-dev qt6-wayland-dev qt6-multimedia-dev qt6-l10n-tools qt6-tools-dev-tools \
-  libsqlcipher-dev libssl-dev libbotan-3-dev libgl1-mesa-dev
-
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel "$(nproc)"
-QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+/bin/sh ./packaging/linux/get-dependencies.sh
+/bin/sh ./packaging/linux/make-appimage.sh
 ```
 
-#### CMake Options
+Both scripts expect Qt 6.12.0 and produce `dist/Moodboost-<version>-anylinux-x86_64.AppImage`.
+
+### CMake options
 
 | Option | Default | Purpose |
 | :--- | :--- | :--- |
-| `MOODBOOST_IA_COLLECTION` | `"moodboost_wellness"` | Curated Internet Archive collection identifier |
-| `MOODBOOST_FEEDBACK_EMAIL` | `"feedback@moodboost.example.org"` | Recipient address for user-reviewed `mailto:` feedback |
-| `MOODBOOST_TOR_CHAT_HOST` | OFTC v3 `.onion` | Default Tor v3 `.onion` IRC relay host |
-| `MOODBOOST_TOR_CHAT_PORT` | `6667` | Default Tor `.onion` relay port |
-| `MOODBOOST_TOR_CHAT_CHANNEL` | `"moodboost-community"` | Fixed anonymous group chat channel (without leading `#`) |
-| `MOODBOOST_LLAMA_VULKAN` | `OFF` | Enable Vulkan GPU backend when building `llama.cpp` |
-| `MOODBOOST_BUILD_TESTS` | `ON` | Build all 5 Qt Test suites (`tst_security`, `tst_services_and_streaks`, `tst_games`, `tst_ai`, `tst_tor_chat`) |
+| `MOODBOOST_IA_COLLECTION` | `moodboost_wellness` | Internet Archive collection identifier |
+| `MOODBOOST_FEEDBACK_EMAIL` | `feedback@moodboost.example.org` | Recipient for user-reviewed mailto feedback |
+| `MOODBOOST_TOR_CHAT_HOST` | OFTC v3 `.onion` | Default Tor relay host |
+| `MOODBOOST_TOR_CHAT_PORT` | `6667` | Default Tor relay port |
+| `MOODBOOST_TOR_CHAT_CHANNEL` | `moodboost-community` | Fixed group chat channel |
+| `MOODBOOST_BUILD_TESTS` | `ON` | Build the Qt Test suites |
+| `CHATGUARD_ENABLE_STAGE2` | `OFF` | Build the optional ONNX Stage 2 classifier |
+| `MOODBOOST_ENABLE_LTO` | `OFF` | Release ThinLTO builds |
+| `MOODBOOST_ENABLE_UNITY` | `OFF` | CMake unity builds for stable modules |
+| `MOODBOOST_ENABLE_PCH` | `OFF` | Precompiled headers per target |
+| `MOODBOOST_ENABLE_CCACHE` | `OFF` | Use ccache when available |
 
----
+### Project layout
 
-## <img src="resources/icons/readme/license.svg" width="24" height="24" align="absmiddle" alt="" /> License
+```text
+ai_companion/       MNN-based on-device companion runtime and QML gate
+moderation/         ChatGuard engine, model, training pipeline, and tests
+qml/                Qt Quick interface for every screen and dialog
+resources/          icons, fonts, sounds, model registry, curated JSON
+src/
+  ai_helpers/       prompt building, safety filters, companion helpers
+  app_support/      single-instance guard
+  content/          archive service and media helpers
+  data/             encrypted repositories and item models
+  foundation/       shared types
+  games_logic/      breathing, gratitude, and six game engines
+  tor/              Tor daemon manager, chat service, moderation policy
+  ui_qml/           QML bridges and theme/service bindings
+  vault/            JWE vault, crypto, secure buffers
+  wellness/         affirmations, streaks, reminders, idle lock
+tests/              Qt Test suites (security, repositories, services, games,
+                    ai, tor, moderation, companion, user journey, qml)
+third_party/        vendored cjose and Jansson
+tools/              architecture checker and training helpers
+packaging/          Windows NSIS and Linux AppImage packaging
+translations/       English, Spanish, and Bengali Qt Linguist files
+```
 
-Copyright (C) 2026 Arnab Das.  
-Distributed under the **GNU General Public License v3.0 or later (`GPL-3.0-or-later`)**. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
+## License
+
+Copyright (C) 2026 Arnab Das.
+
+Distributed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full text and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component and dataset attributions.

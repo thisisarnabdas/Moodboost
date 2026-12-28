@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; MoodBoost 2.0.0 Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
+; Moodboost 2.0.0 Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
 
 Unicode True
 ManifestDPIAware true
@@ -21,7 +21,7 @@ SetCompressorDictSize 32
   !define STAGE_DIR "..\..\build\installer_stage"
 !endif
 !ifndef OUT_FILE
-  !define OUT_FILE "..\..\build\MoodBoost-${APP_VERSION}-Windows-x64-Setup.exe"
+  !define OUT_FILE "..\..\build\Moodboost-${APP_VERSION}-Windows-x64-Setup.exe"
 !endif
 !ifndef ICON_FILE
   !define ICON_FILE "..\..\resources\icons\app_icon.ico"
@@ -64,7 +64,7 @@ VIAddVersionKey "LegalCopyright" "GPL-3.0-or-later"
 
 !insertmacro MUI_LANGUAGE "English"
 
-Section "!MoodBoost Application (Required)" SecCore
+Section "!Moodboost Application (Required)" SecCore
   SectionIn RO
 
   SetOutPath "$INSTDIR"
@@ -100,8 +100,8 @@ Section "Desktop Shortcut" SecDesktop
 SectionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecCore} "Installs MoodBoost with all bundled Qt 6 libraries, SQLCipher encryption, Botan cryptography, local AI CPU backends, and built-in Tor runtime."
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Adds a MoodBoost shortcut to your Desktop."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecCore} "Installs Moodboost with all bundled Qt 6 libraries, cjose/OpenSSL JWE encryption, local AI CPU backends, and built-in Tor runtime."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecDesktop} "Adds a Moodboost shortcut to your Desktop."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END
 
 Section "Uninstall"
@@ -112,7 +112,7 @@ Section "Uninstall"
   RMDir "$SMPROGRAMS\${APP_NAME}"
 
   ; Remove installed application binaries & bundled runtime files
-  ; (Preserves encrypted user vault in %APPDATA%\MoodBoost for safety)
+  ; (Preserves encrypted user vault in %APPDATA%\Moodboost for safety)
   RMDir /r "$INSTDIR"
 
   ; Remove Add/Remove Programs entry

@@ -1,0 +1,16 @@
+src/ui_qml/social/ProfileBridge.cpp
+qml/social/ProfilePage.qml
+src/ui_qml/core/MainBridge.cpp
+src/ui_qml/social/TorChatBridge.cpp
+src/ui_qml/content/LibraryBridge.cpp
+qml/Main.qml
+src/vault/core/VaultService.cpp
+qml/social/TorChatPage.qml
+tests/tst_qml.cpp
+tests/tst_user_journey.cpp
+src/tor/services/TorDaemonManager.cpp
+ai_companion/core/CompanionDownloader.cpp
+ai_companion/tests/tst_companion.cpp
+moderation/core/Normalizer.cpp
+qml/wellness/HomePage.qml
+qml/social/CompanionPage.qml

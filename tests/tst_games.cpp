@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QtTest>
 
-#include "games/Game2048Widget.h"
-#include "games/MinesweeperWidget.h"
-#include "games/TetrisWidget.h"
-#include "games/TicTacToeWidget.h"
+#include "games/logic/Board2048.h"
+#include "games/logic/MinesweeperBoard.h"
+#include "games/logic/TetrisEngine.h"
+#include "games/logic/TicTacToeEngine.h"
 
 #include <algorithm>
 #include <array>

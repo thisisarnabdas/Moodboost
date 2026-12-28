@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>sounds/chime.wav</file>
+        <file>sounds/clear.wav</file>
+        <file>sounds/click.wav</file>
+        <file>sounds/gameover.wav</file>
+        <file>sounds/pickup.wav</file>
+        <file>sounds/win.wav</file>
+    </qresource>
+</RCC>

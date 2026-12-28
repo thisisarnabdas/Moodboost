@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file>fonts/Inter-Bold.ttf</file>
+        <file>fonts/Inter-Medium.ttf</file>
+        <file>fonts/Inter-Regular.ttf</file>
+        <file>fonts/Inter-SemiBold.ttf</file>
+        <file>fonts/NotoSansBengali-Bold.ttf</file>
+        <file>fonts/NotoSansBengali-Medium.ttf</file>
+        <file>fonts/NotoSansBengali-Regular.ttf</file>
+        <file>fonts/NotoSansBengali-SemiBold.ttf</file>
+        <file>fonts/OFL-Inter.txt</file>
+        <file>fonts/OFL-NotoSansBengali.txt</file>
+    </qresource>
+</RCC>

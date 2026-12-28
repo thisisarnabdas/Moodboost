@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.moodboost.MoodBoost</id>
+  <id>io.moodboost.Moodboost</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>MoodBoost</name>
+  <name>Moodboost</name>
   <summary>Privacy-first encrypted desktop wellness companion</summary>
   <description>
     <p>
-      MoodBoost is an offline-capable, privacy-first desktop wellness companion built with Modern C++20 and native Qt 6 Widgets.
-      It stores your mood journal, gratitude reflections, tasks, and optional AI chat history inside a local SQLCipher AES-256 vault
-      keyed via Botan Argon2id.
+      Moodboost is an offline-capable, privacy-first desktop wellness companion built with Modern C++23 and Qt Quick (QML).
+      It stores your mood journal, gratitude reflections, tasks, settings, and achievements inside a single local JWE vault
+      (PBES2-HS512+A256KW key management, A256GCM content encryption) keyed by your passphrase. AI and Tor chat messages stay in memory only.
     </p>
     <p>
-      Includes custom QPainter analytics charts, 15 offline wellness articles, 300 affirmations, 8 built-in mindfulness tools and games,
-      a Pomodoro focus timer, an optional 100% offline local AI companion (llama.cpp), and an optional Tor-routed anonymous fixed group chat.
+      Includes Catppuccin-themed mood analytics, a curated wellness library, 300 affirmations, offline mindfulness tools and games,
+      a Pomodoro focus timer, an optional 100% offline local AI companion, and an optional Tor-routed anonymous fixed group chat
+      with built-in multilingual local moderation.
     </p>
   </description>
-  <launchable type="desktop-id">io.moodboost.MoodBoost.desktop</launchable>
+  <launchable type="desktop-id">io.moodboost.Moodboost.desktop</launchable>
   <releases>
     <release version="2.0.0" date="2026-12-11"/>
   </releases>

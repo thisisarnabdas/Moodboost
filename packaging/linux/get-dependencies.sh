@@ -7,30 +7,59 @@ ARCH=$(uname -m)
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
 pacman -Syu --noconfirm --needed \
-	base-devel cmake ninja pkgconf git curl wget file patchelf python tar gzip \
+	base-devel clang lld cmake ninja pkgconf git curl wget file patchelf python tar gzip \
 	strace xorg-server-xvfb zsync desktop-file-utils \
-	qt6-base qt6-svg qt6-wayland qt6-multimedia qt6-multimedia-ffmpeg qt6-tools \
+	qt6-base qt6-declarative qt6-svg qt6-wayland qt6-multimedia qt6-multimedia-ffmpeg qt6-tools \
 	qt6ct kvantum lxqt-qtplugin \
-	sqlcipher openssl botan llama-cpp tor
+	openssl tor
 
-echo "Building MoodBoost and running Qt Test suites..."
+echo "Checking pinned Qt version..."
+echo "---------------------------------------------------------------"
+QT_VERSION=$(qmake6 -query QT_VERSION)
+if [ "$QT_VERSION" != "6.12.0" ]; then
+	echo "Qt 6.12.0 is required exactly; found $QT_VERSION" >&2
+	exit 1
+fi
+
+echo "Building Moodboost with Clang and lld..."
 echo "---------------------------------------------------------------"
 git config --global --add safe.directory '*'
-cmake -S . -B build -G Ninja \
+CC=clang CXX=clang++ cmake -S . -B build -G Ninja \
 	-DCMAKE_BUILD_TYPE=Release \
+	-DCMAKE_C_COMPILER=clang \
+	-DCMAKE_CXX_COMPILER=clang++ \
+	-DCMAKE_C_FLAGS=-fuse-ld=lld \
+	-DCMAKE_CXX_FLAGS=-fuse-ld=lld \
 	-DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build --parallel "$(nproc)"
 QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -V
+python3 tools/check_architecture.py
 
-echo "Installing MoodBoost to /usr..."
+echo "Installing Moodboost to /usr..."
 echo "---------------------------------------------------------------"
 install -Dm755 build/moodboost /usr/bin/moodboost
-install -Dm644 packaging/linux/io.moodboost.MoodBoost.desktop \
-	/usr/share/applications/io.moodboost.MoodBoost.desktop
+install -Dm755 build/libmoodboost_qml_module.so /usr/lib/libmoodboost_qml_module.so
+# moodboost links companion_qml_module too; without installing it, sharun can
+# only find it through the build tree's rpath, which does not exist for users.
+install -Dm755 build/libcompanion_qml_module.so /usr/lib/libcompanion_qml_module.so
+# Strip first-party binaries (tests already ran against the unstripped build
+# tree). System/Qt libraries are left to their packagers / debloated pkgs.
+if command -v llvm-strip >/dev/null 2>&1; then
+	llvm-strip --strip-unneeded /usr/bin/moodboost \
+		/usr/lib/libmoodboost_qml_module.so \
+		/usr/lib/libcompanion_qml_module.so
+else
+	strip --strip-unneeded /usr/bin/moodboost \
+		/usr/lib/libmoodboost_qml_module.so \
+		/usr/lib/libcompanion_qml_module.so
+fi
+ldconfig
+install -Dm644 packaging/linux/io.moodboost.Moodboost.desktop \
+	/usr/share/applications/io.moodboost.Moodboost.desktop
 install -Dm644 resources/icons/app_logo.png \
 	/usr/share/icons/hicolor/256x256/apps/moodboost.png
-install -Dm644 packaging/linux/io.moodboost.MoodBoost.metainfo.xml \
-	/usr/share/metainfo/io.moodboost.MoodBoost.metainfo.xml
+install -Dm644 packaging/linux/io.moodboost.Moodboost.metainfo.xml \
+	/usr/share/metainfo/io.moodboost.Moodboost.metainfo.xml
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"

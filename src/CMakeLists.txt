@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+add_subdirectory(foundation)
+add_subdirectory(vault)
+add_subdirectory(data)
+add_subdirectory(games_logic)
+add_subdirectory(wellness)
+add_subdirectory(content)
+add_subdirectory(tor)
+add_subdirectory(ai_helpers)
+add_subdirectory(app_support)

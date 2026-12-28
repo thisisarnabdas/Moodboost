@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include <QtTest>
 
-#include "core/KeyDerivation.h"
+#include "core/JweVault.h"
 #include "core/SecureBuffer.h"
 #include "core/Types.h"
 #include "core/VaultService.h"
@@ -10,7 +10,6 @@
 #include "repositories/MoodRepository.h"
 #include "services/ArchiveService.h"
 #include "services/StreakService.h"
-#include "services/ThemeService.h"
 
 #include <QByteArray>
 #include <QCoreApplication>
@@ -18,10 +17,8 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
-#include <QFrame>
 #include <QIcon>
 #include <QImage>
-#include <QLabel>
 #include <QTemporaryDir>
 #include <QTime>
 #include <QTimeZone>
@@ -82,11 +79,11 @@ private slots:
     void testStreakMilestonesWithEncryptedRepository();
     void testGentleCheckInThreeConsecutiveLowValenceDays();
     void testArchiveSanitizeLuceneTerms();
+    void testArchiveFormatThumbnailImage();
     void testArchiveParseSearchResponseFixture();
     void testArchiveResolvePlayableMediaFixtures();
     void testContentRepositoryAllMediaTypesAndBatch();
     void testEmbeddedSvgIconsRenderNonEmptyPixels();
-    void testLightDarkSwitchPreservesCardTextContrastAndAshWhiteIcons();
 };
 
 void TestServicesAndStreaks::testStreakAcrossTimeZonesAndDstTransitions() {
@@ -138,11 +135,11 @@ void TestServicesAndStreaks::testStreakMilestonesWithEncryptedRepository() {
     const VaultResult createRes = vault.createVault(
         makeSecret("StreakVaultPass99!"),
         QStringLiteral("StreakUser"),
-        KeyDerivation::createMinimumTestParams());
+        JweVault::kMinIterations);
     QVERIFY2(createRes.ok(), qPrintable(createRes.errorMessage));
 
-    MoodRepository moodRepo(vault.database());
-    AchievementRepository achievementRepo(vault.database());
+    MoodRepository moodRepo(vault.store());
+    AchievementRepository achievementRepo(vault.store());
     StreakService streakService;
 
     // 3 consecutive local days across mixed timezones -> unlocks streak_3, not streak_7
@@ -174,8 +171,8 @@ void TestServicesAndStreaks::testGentleCheckInThreeConsecutiveLowValenceDays() {
         QTemporaryDir tmpDir;
         QVERIFY(tmpDir.isValid());
         VaultService vault(tmpDir.path());
-        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), KeyDerivation::createMinimumTestParams()).ok());
-        MoodRepository moodRepo(vault.database());
+        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), JweVault::kMinIterations).ok());
+        MoodRepository moodRepo(vault.store());
 
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 1), QTime(12, 0), +60, QStringLiteral("sad"), -2)) > 0);
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 2), QTime(12, 0), +60, QStringLiteral("anxious"), -2)) > 0);
@@ -187,8 +184,8 @@ void TestServicesAndStreaks::testGentleCheckInThreeConsecutiveLowValenceDays() {
         QTemporaryDir tmpDir;
         QVERIFY(tmpDir.isValid());
         VaultService vault(tmpDir.path());
-        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), KeyDerivation::createMinimumTestParams()).ok());
-        MoodRepository moodRepo(vault.database());
+        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), JweVault::kMinIterations).ok());
+        MoodRepository moodRepo(vault.store());
 
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 1), QTime(12, 0), +60, QStringLiteral("sad"), -2)) > 0);
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 3), QTime(12, 0), +60, QStringLiteral("sad"), -2)) > 0);
@@ -201,8 +198,8 @@ void TestServicesAndStreaks::testGentleCheckInThreeConsecutiveLowValenceDays() {
         QTemporaryDir tmpDir;
         QVERIFY(tmpDir.isValid());
         VaultService vault(tmpDir.path());
-        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), KeyDerivation::createMinimumTestParams()).ok());
-        MoodRepository moodRepo(vault.database());
+        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), JweVault::kMinIterations).ok());
+        MoodRepository moodRepo(vault.store());
 
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 10), QTime(12, 0), +60, QStringLiteral("sad"), -2)) > 0);
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 11), QTime(9, 0), +60, QStringLiteral("sad"), -2)) > 0);
@@ -216,8 +213,8 @@ void TestServicesAndStreaks::testGentleCheckInThreeConsecutiveLowValenceDays() {
         QTemporaryDir tmpDir;
         QVERIFY(tmpDir.isValid());
         VaultService vault(tmpDir.path());
-        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), KeyDerivation::createMinimumTestParams()).ok());
-        MoodRepository moodRepo(vault.database());
+        QVERIFY(vault.createVault(makeSecret("CheckInPass2026!"), QString(), JweVault::kMinIterations).ok());
+        MoodRepository moodRepo(vault.store());
 
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 10), QTime(12, 0), +60, QStringLiteral("sad"), -2)) > 0);
         QVERIFY(moodRepo.insert(makeEntryAtLocalTime(QDate(2026, 5, 11), QTime(12, 0), +60, QStringLiteral("stressed"), -2)) > 0);
@@ -240,6 +237,17 @@ void TestServicesAndStreaks::testArchiveSanitizeLuceneTerms() {
     QVERIFY(sanitized.contains(QStringLiteral("calm")));
     QVERIFY(sanitized.contains(QStringLiteral("mindfulness")));
     QVERIFY(sanitized.contains(QStringLiteral("breath")));
+}
+
+void TestServicesAndStreaks::testArchiveFormatThumbnailImage() {
+    QImage source(160, 110, QImage::Format_ARGB32_Premultiplied);
+    source.fill(QColor(64, 128, 192));
+    const QImage formatted = ArchiveService::formatThumbnailImage(source, 56);
+    QCOMPARE(formatted.size(), QSize(56, 56));
+    // Center keeps the source color; corners are clipped transparent.
+    QCOMPARE(formatted.pixelColor(28, 28), QColor(64, 128, 192));
+    QCOMPARE(formatted.pixelColor(0, 0).alpha(), 0);
+    QVERIFY(ArchiveService::formatThumbnailImage(QImage(), 56).isNull());
 }
 
 void TestServicesAndStreaks::testArchiveParseSearchResponseFixture() {
@@ -403,10 +411,10 @@ void TestServicesAndStreaks::testContentRepositoryAllMediaTypesAndBatch() {
 
     VaultService vault(dir.path());
     auto pass = makeSecret("FreshSchemaPass#2026!");
-    const VaultResult createRes = vault.createVault(pass, QString(), KeyDerivation::createMinimumTestParams());
+    const VaultResult createRes = vault.createVault(pass, QString(), JweVault::kMinIterations);
     QVERIFY2(createRes.ok(), qPrintable(createRes.errorMessage));
 
-    ContentRepository contentRepo(vault.database());
+    ContentRepository contentRepo(vault.store());
 
     CachedContentItem book;
     book.identifier = QStringLiteral("meditations_aurelius");
@@ -449,8 +457,8 @@ void TestServicesAndStreaks::testContentRepositoryAllMediaTypesAndBatch() {
 
 void TestServicesAndStreaks::testEmbeddedSvgIconsRenderNonEmptyPixels() {
     const QStringList sampleIcons = {
-        QStringLiteral(":/icons/moods/happy.svg"),
-        QStringLiteral(":/icons/moods/anxious.svg"),
+        QStringLiteral(":/icons/analytics.svg"),
+        QStringLiteral(":/icons/tasks.svg"),
         QStringLiteral(":/icons/ui/breathing.svg"),
         QStringLiteral(":/icons/ui/trophy.svg"),
         QStringLiteral(":/icons/ui/star_filled.svg"),
@@ -475,65 +483,6 @@ void TestServicesAndStreaks::testEmbeddedSvgIconsRenderNonEmptyPixels() {
         }
         QVERIFY2(nonTransparent > 40,
                  qPrintable(QStringLiteral("SVG icon rendered blank (missing qsvgicon plugin?): %1").arg(path)));
-    }
-}
-
-void TestServicesAndStreaks::testLightDarkSwitchPreservesCardTextContrastAndAshWhiteIcons() {
-    ThemeService theme;
-    VaultUiPrefs lightPrefs;
-    lightPrefs.theme = QStringLiteral("light");
-    VaultUiPrefs darkPrefs;
-    darkPrefs.theme = QStringLiteral("dark");
-
-    QFrame card;
-    card.setProperty("card", true);
-    auto* titleLbl = new QLabel(QStringLiteral("Daily Affirmation"), &card);
-    titleLbl->setProperty("role", QStringLiteral("cardTitle"));
-    auto* affLbl = new QLabel(QStringLiteral("Steady and calm"), &card);
-    affLbl->setProperty("role", QStringLiteral("affirmationText"));
-
-    // 1) Start in Light -> switch to Dark -> verify bright text on dark card
-    theme.applyUiPrefs(lightPrefs);
-    theme.applyUiPrefs(darkPrefs);
-    const QColor darkCardBg = card.palette().color(QPalette::Window);
-    const QColor darkTitleFg = titleLbl->palette().color(QPalette::WindowText);
-    const QColor darkAffFg = affLbl->palette().color(QPalette::WindowText);
-    QVERIFY2(darkCardBg.lightness() < 60, qPrintable(darkCardBg.name()));
-    QVERIFY2(darkTitleFg.lightness() > 200, qPrintable(darkTitleFg.name()));
-    QVERIFY2(darkAffFg.lightness() > 200, qPrintable(darkAffFg.name()));
-
-    // 2) Switch back to Light -> verify dark text on light card (no stale dark palette!)
-    theme.applyUiPrefs(lightPrefs);
-    const QColor lightCardBg = card.palette().color(QPalette::Window);
-    const QColor lightTitleFg = titleLbl->palette().color(QPalette::WindowText);
-    const QColor lightAffFg = affLbl->palette().color(QPalette::WindowText);
-    QVERIFY2(lightCardBg.lightness() > 230, qPrintable(lightCardBg.name()));
-    QVERIFY2(lightTitleFg.lightness() < 60, qPrintable(lightTitleFg.name()));
-    QVERIFY2(lightAffFg.lightness() < 60, qPrintable(lightAffFg.name()));
-
-    // 3) Verify Dark Mode SVG icons render in crisp ash white (#D8D8D8) and Light Mode in dark charcoal (#2B2B2B)
-    for (const QString& path : {QStringLiteral(":/icons/home.svg"),
-                                QStringLiteral(":/icons/companion.svg"),
-                                QStringLiteral(":/icons/tor.svg"),
-                                QStringLiteral(":/icons/ui/breathing.svg")}) {
-        const QImage darkImg = ThemeService::themedPixmap(path, 24, true).toImage().convertToFormat(QImage::Format_ARGB32);
-        const QImage lightImg = ThemeService::themedPixmap(path, 24, false).toImage().convertToFormat(QImage::Format_ARGB32);
-        int darkBrightPx = 0;
-        int lightDarkPx = 0;
-        for (int y = 0; y < darkImg.height(); ++y) {
-            const QRgb* dr = reinterpret_cast<const QRgb*>(darkImg.constScanLine(y));
-            const QRgb* lr = reinterpret_cast<const QRgb*>(lightImg.constScanLine(y));
-            for (int x = 0; x < darkImg.width(); ++x) {
-                if (qAlpha(dr[x]) > 180 && qRed(dr[x]) >= 200 && qGreen(dr[x]) >= 200 && qBlue(dr[x]) >= 200) {
-                    ++darkBrightPx;
-                }
-                if (qAlpha(lr[x]) > 180 && qRed(lr[x]) <= 70 && qGreen(lr[x]) <= 70 && qBlue(lr[x]) <= 70) {
-                    ++lightDarkPx;
-                }
-            }
-        }
-        QVERIFY2(darkBrightPx > 20, qPrintable(QStringLiteral("Dark SVG not ash-white: %1").arg(path)));
-        QVERIFY2(lightDarkPx > 20, qPrintable(QStringLiteral("Light SVG not dark charcoal: %1").arg(path)));
     }
 }
 

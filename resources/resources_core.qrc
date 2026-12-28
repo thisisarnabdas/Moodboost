@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>ai/chat_moderation.json</file>
+        <file>ai/crisis_phrases.json</file>
+        <file>ai/models.json</file>
+        <file>ai/output_blocklist.json</file>
+
+        <file>content/affirmations.json</file>
+        <file>content/gratitude_prompts.json</file>
+        <file>content/helplines.json</file>
+    </qresource>
+</RCC>

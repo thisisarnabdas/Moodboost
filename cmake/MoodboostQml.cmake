@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Helpers for Qt Quick modules and resource-alias normalization.
+include_guard(GLOBAL)
+
+function(moodboost_alias_qml_files)
+    foreach(qml_file IN LISTS ARGN)
+        if(IS_ABSOLUTE "${qml_file}")
+            file(RELATIVE_PATH rel "${CMAKE_SOURCE_DIR}" "${qml_file}")
+        else()
+            set(rel "${qml_file}")
+        endif()
+        if(rel MATCHES "^moderation/qml/(.+)$")
+            set(qml_alias "${CMAKE_MATCH_1}")
+        elseif(rel MATCHES "^qml/(.+)$")
+            set(qml_alias "${CMAKE_MATCH_1}")
+        else()
+            get_filename_component(qml_alias "${rel}" NAME)
+        endif()
+        set_source_files_properties("${qml_file}" PROPERTIES QT_RESOURCE_ALIAS "${qml_alias}")
+    endforeach()
+endfunction()

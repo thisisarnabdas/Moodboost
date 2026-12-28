@@ -1,0 +1,39 @@
+<RCC>
+    <qresource prefix="/">
+        <file>icons/analytics.svg</file>
+        <file>icons/app_logo.png</file>
+        <file>icons/companion.svg</file>
+        <file>icons/games.svg</file>
+        <file>icons/help.svg</file>
+        <file>icons/home.svg</file>
+        <file>icons/journal.svg</file>
+        <file>icons/library.svg</file>
+        <file>icons/lock.svg</file>
+        <file>icons/profile.svg</file>
+        <file>icons/tasks.svg</file>
+        <file>icons/tor.svg</file>
+        <file>icons/ui/breathing.svg</file>
+        <file>icons/ui/game2048.svg</file>
+        <file>icons/ui/gratitude.svg</file>
+        <file>icons/ui/heart.svg</file>
+        <file>icons/ui/lightbulb.svg</file>
+        <file>icons/ui/memory.svg</file>
+        <file>icons/ui/message-circle.svg</file>
+        <file>icons/ui/minesweeper.svg</file>
+        <file>icons/ui/power.svg</file>
+        <file>icons/ui/refresh.svg</file>
+        <file>icons/ui/send.svg</file>
+        <file>icons/ui/settings.svg</file>
+        <file>icons/ui/shield.svg</file>
+        <file>icons/ui/snake.svg</file>
+        <file>icons/ui/sound_off.svg</file>
+        <file>icons/ui/sound_on.svg</file>
+        <file>icons/ui/sparkle.svg</file>
+        <file>icons/ui/star_empty.svg</file>
+        <file>icons/ui/star_filled.svg</file>
+        <file>icons/ui/tetris.svg</file>
+        <file>icons/ui/tictactoe.svg</file>
+        <file>icons/ui/trash.svg</file>
+        <file>icons/ui/trophy.svg</file>
+    </qresource>
+</RCC>

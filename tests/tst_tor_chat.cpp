@@ -1,10 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+#include "ai/ChatModeration.h"
+#include "core/JweVault.h"
+#include "core/SecureBuffer.h"
+#include "core/VaultService.h"
 #include "services/TorChatService.h"
 #include "services/TorDaemonManager.h"
 
+#include <QDateTime>
+#include <QDir>
 #include <QFile>
 #include <QHostAddress>
 #include <QRegularExpression>
+#include <QScopeGuard>
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -17,6 +24,8 @@ class TestTorChat : public QObject {
     Q_OBJECT
 
 private slots:
+    void testChatModerationMethodDetailAndCategories();
+    void testChatModerationLockPersistsAfterRestartAndJournalDeletion();
     void testOnionHostValidation()
     {
         QVERIFY(TorChatService::isValidOnionHost(QStringLiteral(MOODBOOST_TOR_CHAT_HOST)));
@@ -192,7 +201,7 @@ private slots:
         const QString targetName = QStringLiteral("tor-expert-bundle-%1-16.5.2.tar.gz")
                                        .arg(TorDaemonManager::platformArchiveSlug());
         const QString manifest = QStringLiteral(
-            "0000000000000000000000000000000000000000000000000000000000000000  other-file.tar.gz\n"
+            "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517  other-file.tar.gz\n"
             "%1  %2\n").arg(sampleSha, targetName);
         QCOMPARE(TorDaemonManager::parseSha256ForFilename(manifest, targetName), sampleSha);
         QVERIFY(TorDaemonManager::parseSha256ForFilename(manifest, QStringLiteral("missing.tar.gz")).isEmpty());
@@ -235,6 +244,95 @@ private slots:
                  QStringLiteral("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"));
     }
 };
+
+void TestTorChat::testChatModerationMethodDetailAndCategories()
+{
+    // Method/instruction details are held back for support without a lock.
+    const QStringList methodDetails = {
+        QStringLiteral("How many pills does it take to overdose?"),
+        QStringLiteral("how to kill myself"),
+        QStringLiteral("kivabe atmahatya korbo"),
+        QStringLiteral("how to tie a noose"),
+        QStringLiteral("kivabe golay dori debo")
+    };
+    for (const QString& text : methodDetails) {
+        QVERIFY2(ChatModerationPolicy::looksLikeMethodDetail(text), qPrintable(text));
+    }
+
+    // Distress or ordinary chat is not treated as method detail.
+    const QStringList ordinary = {
+        QStringLiteral("I feel hopeless and alone"),
+        QStringLiteral("I am having a hard day"),
+        QStringLiteral("ami aj onek kosto bodh korchi"),
+        QStringLiteral("Can you help me with my homework?"),
+        QStringLiteral("I had a rough day and feel sad.")
+    };
+    for (const QString& text : ordinary) {
+        QVERIFY2(!ChatModerationPolicy::looksLikeMethodDetail(text), qPrintable(text));
+    }
+
+    QCOMPARE(ChatModerationPolicy::categoryKey(ModerationCategory::Abuse), QStringLiteral("abuse"));
+    QCOMPARE(ChatModerationPolicy::categoryKey(ModerationCategory::Sexual), QStringLiteral("sexual"));
+    QCOMPARE(ChatModerationPolicy::categoryKey(ModerationCategory::Threat), QStringLiteral("threat"));
+    QCOMPARE(ChatModerationPolicy::categoryKey(ModerationCategory::Spam), QStringLiteral("spam"));
+    QCOMPARE(ChatModerationPolicy::categoryFromKey(QStringLiteral("threat")), ModerationCategory::Threat);
+    QVERIFY(ChatModerationPolicy::isValidLockCategoryKey(QStringLiteral("abuse")));
+    QVERIFY(ChatModerationPolicy::isValidLockCategoryKey(QStringLiteral("harmful")));
+    QVERIFY(!ChatModerationPolicy::isValidLockCategoryKey(QStringLiteral("self_harm")));
+}
+
+void TestTorChat::testChatModerationLockPersistsAfterRestartAndJournalDeletion()
+{
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    ChatModerationLockStore::setStorageDirectoryForTesting(tmp.path());
+    auto resetOverride = qScopeGuard([]() {
+        ChatModerationLockStore::setStorageDirectoryForTesting(QString());
+    });
+    ChatModerationLockStore::clear();
+    QVERIFY(ChatModerationLockStore::read().untilUtcMs == 0);
+
+    const qint64 until = QDateTime::currentMSecsSinceEpoch()
+                         + ChatModerationLockStore::kLockDurationMs;
+    QVERIFY(!ChatModerationLockStore::write(until, QStringLiteral("self_harm")));
+    QVERIFY(!ChatModerationLockStore::write(0, QStringLiteral("abuse")));
+    QVERIFY(ChatModerationLockStore::write(until, QStringLiteral("abuse")));
+
+    // Re-reading from disk simulates an app restart; only category and end time are stored.
+    const ChatModerationLockInfo loaded = ChatModerationLockStore::read();
+    QCOMPARE(loaded.untilUtcMs, until);
+    QCOMPARE(loaded.categoryKey, QStringLiteral("abuse"));
+    QFile lockFile(ChatModerationLockStore::storageFilePath());
+    QVERIFY(lockFile.open(QIODevice::ReadOnly));
+    const QByteArray lockBytes = lockFile.readAll();
+    QVERIFY(!lockBytes.contains("message"));
+    QVERIFY(!lockBytes.contains("You are an idiot"));
+    lockFile.close();
+
+    // Deleting a journal must not clear the device-level moderation lock.
+    {
+        moodboost::VaultService vault(tmp.path());
+        QString pass = QStringLiteral("moderation-lock-pass-2026");
+        moodboost::SecureByteBuffer secret = moodboost::secureFromQStringAndClear(pass);
+        const moodboost::VaultResult created =
+            vault.createVault(secret, QStringLiteral("Tester"),
+                              moodboost::JweVault::kMinIterations);
+        QVERIFY2(created.ok(), qPrintable(created.errorMessage));
+        QVERIFY(vault.vaultExists());
+
+        pass = QStringLiteral("moderation-lock-pass-2026");
+        secret = moodboost::secureFromQStringAndClear(pass);
+        const moodboost::VaultResult wiped = vault.secureWipe(secret, QStringLiteral("DELETE"));
+        QVERIFY2(wiped.ok(), qPrintable(wiped.errorMessage));
+        QVERIFY(!vault.vaultExists());
+    }
+    const ChatModerationLockInfo afterDelete = ChatModerationLockStore::read();
+    QCOMPARE(afterDelete.untilUtcMs, until);
+    QCOMPARE(afterDelete.categoryKey, QStringLiteral("abuse"));
+
+    ChatModerationLockStore::clear();
+    QVERIFY(ChatModerationLockStore::read().untilUtcMs == 0);
+}
 
 QTEST_MAIN(TestTorChat)
 #include "tst_tor_chat.moc"
