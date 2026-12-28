@@ -1,5 +1,7 @@
 # Third-Party Notices
 
+Copyright (C) 2026 Arnab Das.
+
 Moodboost is distributed under the GNU General Public License v3.0 or later (`GPL-3.0-or-later`). It links, embeds, or fetches the following components:
 
 - **Qt 6.12.0** (`Core`, `Gui`, `Svg`, `Network`, `Multimedia`, `Concurrent`, `LinguistTools`, `Qml`, `Quick`, `QuickControls2`, `QuickLayouts`, `QuickDialogs2`, `Test`, `LabsPlatform`) - LGPL-3.0-only / GPL-3.0-only (The Qt Company Ltd.)

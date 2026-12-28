@@ -215,3 +215,9 @@ translations/       English, Spanish, and Bengali Qt Linguist files
 Copyright (C) 2026 Arnab Das.
 
 Distributed under the **GNU General Public License v3.0 or later** (`GPL-3.0-or-later`). See [LICENSE](LICENSE) for the full text and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for component and dataset attributions.
+
+<div align="center">
+
+Copyright &copy; 2026 **Arnab Das**. Licensed under GPL-3.0-or-later.
+
+</div>
