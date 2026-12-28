@@ -12,7 +12,7 @@
       (PBES2-HS512+A256KW key management, A256GCM content encryption) keyed by your passphrase. AI and Tor chat messages stay in memory only.
     </p>
     <p>
-      Includes Catppuccin-themed mood analytics, a curated wellness library, 300 affirmations, offline mindfulness tools and games,
+      Includes mood analytics, a curated wellness library, 300 affirmations, offline mindfulness tools and games,
       a Pomodoro focus timer, an optional 100% offline local AI companion, and an optional Tor-routed anonymous fixed group chat
       with built-in multilingual local moderation.
     </p>
