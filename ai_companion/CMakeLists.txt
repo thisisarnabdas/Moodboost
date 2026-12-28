@@ -117,6 +117,11 @@ target_link_libraries(companion_qml_module
         Qt6::Concurrent
 )
 companion_harden_target(companion_qml_module)
+set_target_properties(companion_qml_module PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}")
 target_compile_definitions(companion_qml_module PRIVATE COMPANION_QML_MODULE_LIBRARY)
 
 if(COMPANION_BUILD_TESTS AND TARGET Qt6::Test)

@@ -217,6 +217,11 @@ target_link_libraries(moodboost_qml_module
         Qt6::LabsPlatform
 )
 moodboost_harden_target(moodboost_qml_module)
+set_target_properties(moodboost_qml_module PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}")
 
 # The single shipped executable.
 qt_add_executable(moodboost
@@ -236,6 +241,9 @@ target_link_libraries(moodboost PRIVATE
     Qt6::LabsPlatform
 )
 moodboost_harden_target(moodboost)
+set_target_properties(moodboost PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_BINARY_DIR}")
 
 qt_add_translations(
     TARGETS moodboost companion_qml_module

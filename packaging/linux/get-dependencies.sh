@@ -44,19 +44,24 @@ echo "Installing Moodboost to /usr..."
 echo "---------------------------------------------------------------"
 install -Dm755 build/moodboost /usr/bin/moodboost
 install -Dm755 build/libmoodboost_qml_module.so /usr/lib/libmoodboost_qml_module.so
-# moodboost links companion_qml_module too; without installing it, sharun can
-# only find it through the build tree's rpath, which does not exist for users.
 install -Dm755 build/libcompanion_qml_module.so /usr/lib/libcompanion_qml_module.so
+install -d /usr/lib/qt6/qml/Moodboost /usr/lib/qt6/qml/App/Companion
+cp -a build/qml/Moodboost/. /usr/lib/qt6/qml/Moodboost/
+cp -a build/qml/App/Companion/. /usr/lib/qt6/qml/App/Companion/
 # Strip first-party binaries (tests already ran against the unstripped build
 # tree). System/Qt libraries are left to their packagers / debloated pkgs.
 if command -v llvm-strip >/dev/null 2>&1; then
 	llvm-strip --strip-unneeded /usr/bin/moodboost \
 		/usr/lib/libmoodboost_qml_module.so \
-		/usr/lib/libcompanion_qml_module.so
+		/usr/lib/libcompanion_qml_module.so \
+		/usr/lib/qt6/qml/Moodboost/libmoodboost_qml_moduleplugin.so \
+		/usr/lib/qt6/qml/App/Companion/libcompanion_qml_moduleplugin.so
 else
 	strip --strip-unneeded /usr/bin/moodboost \
 		/usr/lib/libmoodboost_qml_module.so \
-		/usr/lib/libcompanion_qml_module.so
+		/usr/lib/libcompanion_qml_module.so \
+		/usr/lib/qt6/qml/Moodboost/libmoodboost_qml_moduleplugin.so \
+		/usr/lib/qt6/qml/App/Companion/libcompanion_qml_moduleplugin.so
 fi
 ldconfig
 install -Dm644 packaging/linux/io.moodboost.Moodboost.desktop \
