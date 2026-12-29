@@ -11,6 +11,8 @@ on:
     branches: [ main ]
     paths-ignore:
       - 'README.md'
+      - '**/README.md'
+      - '**/README.rst'
       - 'LICENSE'
       - 'COPYRIGHT'
       - 'THIRD_PARTY_NOTICES.md'
