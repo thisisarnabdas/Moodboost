@@ -1,8 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.22)
 
+set(MOODBOOST_VERSION "1.0" CACHE STRING "Moodboost version (major.minor)")
+
 project(Moodboost
-    VERSION 2.0.2
+    VERSION ${MOODBOOST_VERSION}
     DESCRIPTION "Privacy-first offline-capable desktop wellness companion"
     LANGUAGES C CXX
 )

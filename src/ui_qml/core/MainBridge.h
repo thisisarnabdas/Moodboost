@@ -121,6 +121,7 @@ private:
     Q_PROPERTY(moodboost::qml::FeedbackBridge* feedbackBridge READ feedbackBridge CONSTANT)
     Q_PROPERTY(moodboost::chatguard::ChatModerator* chatModerator READ chatModerator CONSTANT)
     Q_PROPERTY(QString debugInfo READ debugInfo NOTIFY debugInfoChanged)
+    Q_PROPERTY(QString appVersion READ appVersion CONSTANT)
 
 public:
     explicit MainBridge(QObject* parent = nullptr);
@@ -144,6 +145,7 @@ public:
     bool backupBusy() const { return m_backupBusy; }
     QString backupStatus() const { return m_backupStatus; }
     QString debugInfo() const { return m_debugInfo; }
+    QString appVersion() const;
     bool trayAvailable() const { return m_trayAvailable; }
     bool minimizeDetectionSupported() const { return m_minimizeDetectionSupported; }
 

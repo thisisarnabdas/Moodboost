@@ -49,7 +49,7 @@ AppDialog {
                 }
 
                 Text {
-                    text: qsTranslate("MainWindow", "Version %1").arg("2.0.2")
+                    text: qsTranslate("MainWindow", "Version %1").arg(MainBridge.appVersion)
                     color: Theme.subtext
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.bodySize

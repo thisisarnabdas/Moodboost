@@ -1,5 +1,5 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
-; Moodboost 2.0.2 Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
+; Moodboost Windows x64 Installer (NSIS Modern UI 2, LZMA Solid)
 
 Unicode True
 ManifestDPIAware true
@@ -11,7 +11,7 @@ SetCompressorDictSize 32
 
 !define APP_NAME "Moodboost"
 !ifndef APP_VERSION
-  !define APP_VERSION "2.0.2"
+  !define APP_VERSION "1.0"
 !endif
 !define APP_PUBLISHER "Arnab Das"
 !define APP_EXE "moodboost.exe"
@@ -33,12 +33,12 @@ InstallDir "$LOCALAPPDATA\Programs\${APP_NAME}"
 InstallDirRegKey HKCU "${APP_UNINST_KEY}" "InstallLocation"
 RequestExecutionLevel user
 
-VIProductVersion "${APP_VERSION}.0"
+VIProductVersion "${APP_VERSION}.0.0"
 VIAddVersionKey "ProductName" "${APP_NAME}"
 VIAddVersionKey "CompanyName" "${APP_PUBLISHER}"
 VIAddVersionKey "FileDescription" "${APP_NAME} ${APP_VERSION} Installer"
-VIAddVersionKey "FileVersion" "${APP_VERSION}.0"
-VIAddVersionKey "ProductVersion" "${APP_VERSION}.0"
+VIAddVersionKey "FileVersion" "${APP_VERSION}.0.0"
+VIAddVersionKey "ProductVersion" "${APP_VERSION}.0.0"
 VIAddVersionKey "LegalCopyright" "GPL-3.0-or-later"
 
 ; Modern UI 2 Appearance

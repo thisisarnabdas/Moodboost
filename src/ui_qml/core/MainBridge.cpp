@@ -433,6 +433,11 @@ void MainBridge::cycleTheme()
     }
 }
 
+QString MainBridge::appVersion() const
+{
+    return QStringLiteral(MOODBOOST_VERSION);
+}
+
 void MainBridge::refreshDebugInfo()
 {
     QString cryptoVersion;

@@ -3,16 +3,6 @@ name: Build & Package (Windows Setup + Anylinux AppImage)
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
-    paths-ignore:
-      - 'README.md'
-      - 'LICENSE'
-      - 'COPYRIGHT'
-      - 'THIRD_PARTY_NOTICES.md'
-      - 'docs/**'
-      - 'resources/icons/readme/**'
-      - '.gitignore'
-      - '.gitattributes'
   pull_request:
     branches: [ main ]
     paths-ignore:
@@ -30,23 +20,57 @@ permissions:
   contents: write
 
 # A new push to main replaces any build still running on the same branch.
-# Tag builds (releases) are never cancelled.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_type == 'branch' }}
 
-env:
-  APP_VERSION: "2.0.2"
-
 jobs:
+  version:
+    name: Next version
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Compute next version from tags
+        id: next
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --tags --force --quiet
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          import subprocess
+          tags = subprocess.check_output(["git", "tag", "-l"], text=True).split()
+          versions = []
+          for tag in tags:
+              m = re.fullmatch(r"v(\d+)\.(\d)", tag.strip())
+              if m:
+                  versions.append((int(m.group(1)), int(m.group(2))))
+          if versions:
+              major, minor = max(versions)
+              if minor >= 9:
+                  major, minor = major + 1, 0
+              else:
+                  minor += 1
+          else:
+              major, minor = 1, 0
+          print(f"version={major}.{minor}")
+          PY
+
   build-windows:
     name: Windows x64 Setup (.exe)
+    needs: version
     runs-on: windows-latest
     timeout-minutes: 45
     defaults:
       run:
         shell: pwsh
     env:
+      APP_VERSION: ${{ needs.version.outputs.version }}
       CCACHE_DIR: ${{ github.workspace }}\.ccache
       CCACHE_MAXSIZE: 700M
       CCACHE_BASEDIR: ${{ github.workspace }}
@@ -125,7 +149,8 @@ jobs:
             -DCMAKE_EXE_LINKER_FLAGS="-fuse-ld=lld" `
             -DCMAKE_SHARED_LINKER_FLAGS="-fuse-ld=lld" `
             -DCMAKE_MODULE_LINKER_FLAGS="-fuse-ld=lld" `
-            -DMOODBOOST_ENABLE_CCACHE=ON
+            -DMOODBOOST_ENABLE_CCACHE=ON `
+            -DMOODBOOST_VERSION="${{ needs.version.outputs.version }}"
           cmake --build build --parallel
 
       - name: Architecture & Boundary Checks
@@ -300,10 +325,12 @@ jobs:
 
   build-linux-appimage:
     name: Linux x86_64 Anylinux AppImage (pkgforge-dev/archlinux)
+    needs: version
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     container: ghcr.io/pkgforge-dev/archlinux:latest
     env:
+      APP_VERSION: ${{ needs.version.outputs.version }}
       CCACHE_DIR: ${{ github.workspace }}/.ccache
       CCACHE_MAXSIZE: 500M
       CCACHE_BASEDIR: ${{ github.workspace }}
@@ -352,8 +379,8 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [ build-windows, build-linux-appimage ]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [ version, build-windows, build-linux-appimage ]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
 
@@ -379,6 +406,11 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: v${{ needs.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          name: Moodboost ${{ needs.version.outputs.version }}
+          prerelease: false
+          make_latest: true
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |

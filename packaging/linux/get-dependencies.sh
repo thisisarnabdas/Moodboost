@@ -35,6 +35,7 @@ CC=clang CXX=clang++ cmake -S . -B build -G Ninja \
 	-DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld \
 	-DCMAKE_MODULE_LINKER_FLAGS=-fuse-ld=lld \
 	-DMOODBOOST_ENABLE_CCACHE=ON \
+	-DMOODBOOST_VERSION="${APP_VERSION:-1.0}" \
 	-DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build --parallel "$(nproc)"
 QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure -V
@@ -76,4 +77,4 @@ echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
 
 # Write version to ~/version so appimagetool reads it automatically (per Anylinux AGENTS.md)
-printf '%s\n' "${APP_VERSION:-2.0.2}" > ~/version
+printf '%s\n' "${APP_VERSION:-1.0}" > ~/version
