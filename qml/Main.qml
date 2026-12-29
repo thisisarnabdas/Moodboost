@@ -336,6 +336,7 @@ ApplicationWindow {
     }
     Shortcut {
         sequence: "Ctrl+L"
+        context: Qt.ApplicationShortcut
         enabled: MainBridge.unlocked
         onActivated: MainBridge.lockVault()
     }
