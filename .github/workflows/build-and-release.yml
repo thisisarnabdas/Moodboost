@@ -3,6 +3,10 @@ name: Build & Package (Windows Setup + Anylinux AppImage)
 on:
   push:
     branches: [ main ]
+    paths-ignore:
+      - 'README.md'
+      - '**/README.md'
+      - '**/README.rst'
   pull_request:
     branches: [ main ]
     paths-ignore:
