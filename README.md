@@ -13,7 +13,7 @@
 
 **No accounts. No ads. No tracking. Everything stays on your computer.**
 
-[What you can do](#what-you-can-do) &middot; [Screenshots](#screenshots) &middot; [Privacy](#your-privacy) &middot; [Download](#download-and-run) &middot; [Credits](#credits)
+[What you can do](#what-you-can-do) &middot; [Screenshots](#screenshots) &middot; [Privacy](#your-privacy) &middot; [Download](#download-and-run) &middot; [Android](#android-app) &middot; [Credits](#credits)
 
 </div>
 
@@ -82,6 +82,12 @@ chmod +x Moodboost-*-x86_64.AppImage
 3. Open **Profile & Settings** if you want to change the theme, text size, or language, or turn on optional features.
 
 Moodboost is available in English, Spanish, and Bengali. You can choose Automatic, Light, or Dark theme, and adjust text size from 85% to 150%.
+
+## Android app
+
+Prefer Moodboost on your phone? There is also a separate [Moodboost for Android](https://github.com/thisisarnabdas/Moodboost-android) project, with downloads on its Releases page.
+
+Both apps use the same encrypted `moodboost.jwe` vault, so you can copy your journal file between your computer and phone and open it with the same passphrase.
 
 ## A few things to know
 
