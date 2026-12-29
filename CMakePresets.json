@@ -27,9 +27,7 @@
       },
       "cacheVariables": {
         "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_C_FLAGS": "-fuse-ld=lld",
-        "CMAKE_CXX_FLAGS": "-fuse-ld=lld"
+        "CMAKE_CXX_COMPILER": "clang++"
       }
     },
     {
@@ -44,9 +42,7 @@
       },
       "cacheVariables": {
         "CMAKE_C_COMPILER": "clang",
-        "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_C_FLAGS": "-fuse-ld=lld",
-        "CMAKE_CXX_FLAGS": "-fuse-ld=lld"
+        "CMAKE_CXX_COMPILER": "clang++"
       }
     }
   ],
